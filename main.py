@@ -98,3 +98,11 @@ def toggle_lead_status(lead_id: int, x_admin_token: str = Header(None)):
     conn.commit()
     conn.close()
     return {"status": new_status}
+from fastapi import Request
+from fastapi.responses import PlainTextResponse
+import traceback
+
+@app.exception_handler(Exception)
+async def debug_exception_handler(request: Request, exc: Exception):
+    return PlainTextResponse(traceback.format_exc(), status_code=500)
+
