@@ -48,13 +48,30 @@ class LeadCreate(BaseModel):
 
 # app.mount("/static", StaticFiles(directory="static"), name="static")
 import os
+from fastapi.responses import HTMLResponse, Response
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 def serve_spa():
-    return FileResponse(os.path.join(BASE_DIR, "static", "index.html"))
+    with open(os.path.join(BASE_DIR, "static", "index.html"), "r", encoding="utf-8") as f:
+        return f.read()
 
-app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
+@app.get("/static/{filename}")
+def serve_static(filename: str):
+    file_path = os.path.join(BASE_DIR, "static", filename)
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail="File not found")
+    media_type = "text/plain"
+    if filename.endswith(".js"):
+        media_type = "application/javascript"
+    elif filename.endswith(".css"):
+        media_type = "text/css"
+    elif filename.endswith(".mp4"):
+        media_type = "video/mp4"
+    with open(file_path, "rb") as f:
+        return Response(content=f.read(), media_type=media_type)
+
 
 
 @app.post("/api/leads")
