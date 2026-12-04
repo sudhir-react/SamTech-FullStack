@@ -42,11 +42,20 @@ class LeadCreate(BaseModel):
     service: str
     budget: str
 
+# @app.get("/")
+# def serve_spa():
+#     return FileResponse("static/index.html")
+
+# app.mount("/static", StaticFiles(directory="static"), name="static")
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 @app.get("/")
 def serve_spa():
-    return FileResponse("static/index.html")
+    return FileResponse(os.path.join(BASE_DIR, "static", "index.html"))
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
+
 
 @app.post("/api/leads")
 def create_lead(lead: LeadCreate):
