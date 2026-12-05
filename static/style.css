@@ -212,4 +212,10 @@ footer { border-top: 1px solid #1e293b; padding: 1.5rem; margin-top: 3rem; }
         height: auto !important;
     }
 }
+/* Fix Partner & Form Submit Button Contrast */
+.bg-indigo-600 {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+}
+
 

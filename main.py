@@ -134,6 +134,19 @@ def serve_spa():
     with open(os.path.join(BASE_DIR, "static", "index.html"), "r", encoding="utf-8") as f:
         return f.read()
 
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots_txt():
+    return "User-agent: *\nAllow: /\nSitemap: https://onrender.com"
+
+@app.get("/sitemap.xml")
+def sitemap_xml():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://sitemaps.org">
+        <url><loc>https://onrender.com</loc><priority>1.0</priority></url>
+    </urlset>"""
+    return Response(content=xml, media_type="application/xml")
+
+
 @app.get("/static/{filename}")
 def serve_static(filename: str):
     file_path = os.path.join(BASE_DIR, "static", filename)
