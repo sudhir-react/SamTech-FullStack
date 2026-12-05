@@ -181,3 +181,35 @@ footer { border-top: 1px solid #1e293b; padding: 1.5rem; margin-top: 3rem; }
     50% { transform: scale(1.3); opacity: 0.5; }
     100% { transform: scale(0.95); opacity: 1; }
 }
+
+/* Mobile & Tablet Responsive Optimization */
+@media (max-width: 768px) {
+    .px-6 { padding-left: 1rem; padding-right: 1rem; }
+    .p-8 { padding: 1.25rem; }
+    .text-3xl { font-size: 1.55rem; line-height: 1.3; }
+    .text-2xl { font-size: 1.3rem; }
+
+    /* Navbar Buttons on Mobile */
+    nav button {
+        padding: 0.42rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    /* Compact Side Video Box on Mobile Screens */
+    .side-video-box {
+        width: 225px;
+        bottom: 12px;
+        right: 12px;
+    }
+
+    .side-video-box video {
+        height: 125px !important;
+    }
+
+    /* Poster Canvas Full Width on Mobile */
+    #samtechPosterCanvas {
+        width: 100% !important;
+        height: auto !important;
+    }
+}
+
