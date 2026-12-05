@@ -51,6 +51,17 @@ def init_db():
             status TEXT DEFAULT 'Active'
         )
     """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS blogs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT,
+            author TEXT DEFAULT 'Amit (Co-Founder)',
+            title TEXT NOT NULL,
+            category TEXT DEFAULT 'Digital Media',
+            content TEXT NOT NULL
+        )
+    """)
+
 
 
     conn.commit()
@@ -204,6 +215,35 @@ def add_teacher(t: TeacherCreate):
     conn.commit()
     conn.close()
     return {"message": "शिक्षक प्रोफाइल सफलतापूर्वक जुड़ गई!"}
+
+class BlogCreate(BaseModel):
+    author: str = "Amit (Co-Founder)"
+    title: str
+    category: str = "Digital Media"
+    content: str
+
+@app.get("/api/blogs")
+def list_blogs():
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM blogs ORDER BY id DESC")
+    rows = [dict(r) for r in cur.fetchall()]
+    conn.close()
+    return rows
+
+@app.post("/api/blogs")
+def add_blog(b: BlogCreate):
+    conn = get_db()
+    cur = conn.cursor()
+    now_str = datetime.now().strftime("%d-%m-%Y %I:%M %p")
+    cur.execute(
+        "INSERT INTO blogs (created_at, author, title, category, content) VALUES (?, ?, ?, ?, ?)",
+        (now_str, b.author.strip(), b.title.strip(), b.category.strip(), b.content.strip())
+    )
+    conn.commit()
+    conn.close()
+    return {"message": "नया ब्लॉग लेख लाइव पब्लिश हो गया है!"}
+
 
 from fastapi import Request
 from fastapi.responses import PlainTextResponse

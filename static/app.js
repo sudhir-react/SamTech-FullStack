@@ -20,10 +20,39 @@ function App() {
     const [partnerPin, setPartnerPin] = useState("");
     const [demoType, setDemoType] = useState("election");
 
-        const [teachers, setTeachers] = useState([]);
+    const [teachers, setTeachers] = useState([]);
     const [teacherForm, setTeacherForm] = useState({
         name: "", subject: "", qualification: "", fee: "₹500 / माह", live_link: ""
     });
+
+        const [blogs, setBlogs] = useState([]);
+    const [blogForm, setBlogForm] = useState({
+        author: "अमित (Co-Founder)",
+        title: "",
+        category: "Digital Media & Election",
+        content: ""
+    });
+
+    async function loadBlogs() {
+        const res = await fetch("/api/blogs");
+        if (res.ok) setBlogs(await res.json());
+    }
+
+    async function publishBlog(ev) {
+        ev.preventDefault();
+        if (!blogForm.title || !blogForm.content) return;
+        const res = await fetch("/api/blogs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(blogForm)
+        });
+        if (res.ok) {
+            setBlogForm({ ...blogForm, title: "", content: "" });
+            loadBlogs();
+            alert("✅ आपका ब्लॉग पोस्ट वेबसाइट पर लाइव हो गया है!");
+        }
+    }
+
 
     async function loadTeachers() {
         const res = await fetch("/api/teachers");
@@ -395,6 +424,12 @@ function App() {
                     onClick: () => { setTab("academy"); loadTeachers(); },
                     className: "px-3 py-1.5 rounded-lg " + (tab === "academy" ? "bg-teal-600 text-white" : "text-teal-300")
                     }, "🎓 Online Academy"),
+
+                    e("button", {
+                    onClick: () => { setTab("blog"); loadBlogs(); },
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "blog" ? "bg-pink-600 text-white" : "text-pink-300")
+                    }, "📰 ब्लॉग"),
+
 
 
 
@@ -782,6 +817,53 @@ function App() {
                         ))
                 )
             ),
+
+                        
+            tab === "blog" && e("div", { className: "glass rounded-3xl p-8 border border-pink-500/30 space-y-8" },
+                e("div", { className: "text-center" },
+                    e("h3", { className: "text-2xl font-extrabold text-white mb-2" }, "📰 SamTech Digital ब्लॉग एवं मीडिया अपडेट्स"),
+                    e("p", { className: "text-sm text-slate-400" }, "डिजिटल प्रचार रणनीति, चुनावी तकनीक और बिज़नेस ग्रोथ से जुड़े हमारे विशेष लेख")
+                ),
+
+                // अमित जी (Partner) या Admin के लिए नया ब्लॉग लिखने का फॉर्म
+                (partnerAuth || isAdmin) ? e("form", { onSubmit: publishBlog, className: "p-6 rounded-2xl bg-slate-900/90 border border-pink-500/40 space-y-3" },
+                    e("h4", { className: "text-base font-bold text-amber-400" }, "✍️ नया ब्लॉग लेख पब्लिश करें"),
+                    e("div", { className: "grid md:grid-cols-2 gap-3" },
+                        e("input", { type: "text", required: true, placeholder: "लेख का शीर्षक (Blog Title)", value: blogForm.title, onChange: ev => setBlogForm({ ...blogForm, title: ev.target.value }) }),
+                        e("select", { value: blogForm.category, onChange: ev => setBlogForm({ ...blogForm, category: ev.target.value }) },
+                            e("option", null, "Digital Media & Election"),
+                            e("option", null, "Business Growth Tips"),
+                            e("option", null, "Software & AI Tech"),
+                            e("option", null, "Agency Case Study")
+                        )
+                    ),
+                    e("textarea", {
+                        rows: 4,
+                        required: true,
+                        placeholder: "यहाँ अपना पूरा लेख लिखें...",
+                        value: blogForm.content,
+                        onChange: ev => setBlogForm({ ...blogForm, content: ev.target.value }),
+                        style: { width: "100%", background: "#030612", border: "1px solid #334155", color: "#fff", padding: "0.8rem", borderRadius: "10px" }
+                    }),
+                    e("button", { type: "submit", className: "px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 font-extrabold text-white" }, "🚀 ब्लॉग पब्लिश करें")
+                ) : e("p", { className: "text-center text-xs text-slate-400" }, "💡 नया लेख पब्लिश करने के लिए ऊपर '🤝 Partner Hub' या '🔐 Admin' से लॉगिन करें।"),
+
+                // पब्लिश किए गए ब्लॉग पोस्ट्स की सूची
+                e("div", { className: "grid md:grid-cols-2 gap-6" },
+                    blogs.length === 0
+                        ? e("p", { className: "text-sm text-slate-400" }, "अभी पहला लेख जल्द ही पब्लिश किया जाएगा।")
+                        : blogs.map(b => e("article", { key: b.id, className: "p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3" },
+                            e("div", { className: "flex justify-between items-center text-xs" },
+                                e("span", { className: "px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-300 font-bold" }, b.category),
+                                e("span", { className: "text-slate-400" }, b.created_at)
+                            ),
+                            e("h4", { className: "text-xl font-bold text-white" }, b.title),
+                            e("p", { className: "text-sm text-slate-300", style: { whiteSpace: "pre-line" } }, b.content),
+                            e("p", { className: "text-xs text-amber-400 font-bold pt-2 border-t border-slate-800" }, "✍️ लेखक: " + b.author)
+                        ))
+                )
+            ),
+
 
 
 
