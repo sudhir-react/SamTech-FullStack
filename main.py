@@ -138,6 +138,11 @@ def serve_spa():
 def robots_txt():
     return "User-agent: *\nAllow: /\nSitemap: https://onrender.com"
 
+@app.get("/google28f6cdc12042dd6b.html", response_class=HTMLResponse)
+def google_verify():
+    return "google-site-verification: google28f6cdc12042dd6b.html"
+
+
 @app.get("/sitemap.xml")
 def sitemap_xml():
     xml = """<?xml version="1.0" encoding="UTF-8"?>
