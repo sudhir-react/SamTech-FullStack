@@ -43,14 +43,21 @@ function App() {
         if (!blogForm.title || !blogForm.content) return;
         const res = await fetch("/api/blogs", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "X-Auth-Token": partnerPin || token
+            },
             body: JSON.stringify(blogForm)
         });
         if (res.ok) {
             setBlogForm({ ...blogForm, title: "", content: "" });
             loadBlogs();
             alert("✅ आपका ब्लॉग पोस्ट वेबसाइट पर लाइव हो गया है!");
+        } else {
+            const err = await res.json();
+            alert("❌ पब्लिश विफल: " + (err.detail || "कृपया सही Admin/Partner PIN से लॉगिन करें!"));
         }
+
     }
 
         const [podcasts, setPodcasts] = useState([]);
