@@ -98,6 +98,36 @@ function App() {
         }
     }
 
+        const [contractForm, setContractForm] = useState({
+        client_name: "",
+        organization: "",
+        phone: "",
+        service_name: "React + Python Full-Stack Software",
+        agreed_amount: "",
+        digital_signature: "",
+        accepted: false
+    });
+
+    async function submitContract(ev) {
+        ev.preventDefault();
+        if (!contractForm.accepted) {
+            alert("⚠️ कृपया पहले सभी नियम व शर्तों (Terms & Conditions) को स्वीकार करें!");
+            return;
+        }
+        const res = await fetch("/api/contracts", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(contractForm)
+        });
+        if (res.ok) {
+            const data = await res.json();
+            const msg = "📜 *DIGITAL SERVICE AGREEMENT SIGNED* ✅\n\n*क्लाइंट:* " + contractForm.client_name + "\n*संस्थान:* " + (contractForm.organization || "N/A") + "\n*मोबाइल:* " + contractForm.phone + "\n*सेवा:* " + contractForm.service_name + "\n*तय राशि:* " + (contractForm.agreed_amount || "As per quote") + "\n*Digital Signature:* " + contractForm.digital_signature + "\n*समय:* " + data.signed_at;
+            const waUrl = "https://api.whatsapp." + "com/send?phone=9176199533" + "16&text=" + encodeURIComponent(msg);
+            window.location.href = waUrl;
+        }
+    }
+
+
     async function loadTeachers() {
         const res = await fetch("/api/teachers");
         if (res.ok) setTeachers(await res.json());
@@ -480,6 +510,18 @@ function App() {
                     onClick: () => { setTab("podcast"); loadPodcasts(); },
                     className: "px-3 py-1.5 rounded-lg " + (tab === "podcast" ? "bg-rose-600 text-white" : "text-rose-300")
                     }, "🎙️ पॉडकास्ट"),
+
+                    e("button", {
+                    onClick: () => setTab("gallery"),
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "gallery" ? "bg-cyan-600 text-white" : "text-cyan-300")
+                    }, "📸 गैलरी"),
+
+                    e("button", {
+                    onClick: () => setTab("contract"),
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "contract" ? "bg-emerald-600 text-white" : "text-emerald-300")
+                    }, "📜 E-Contract"),
+
+
 
                 )
             )
@@ -1063,6 +1105,95 @@ function App() {
                             );
                         })
 
+                )
+            ),
+
+            tab === "gallery" && e("div", { className: "glass rounded-3xl p-8 border border-cyan-500/30 space-y-6" },
+                e("div", { className: "text-center" },
+                    e("span", { className: "px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold" }, "🎨 OUR CREATIVE & TECH PORTFOLIO"),
+                    e("h3", { className: "text-2xl font-extrabold text-white mt-2 mb-1" }, "📸 SamTech Digital फोटो गैलरी एवं प्रोजेक्ट शोकेस"),
+                    e("p", { className: "text-sm text-slate-400" }, "हमारे द्वारा तैयार किए गए चुनावी पोस्टर, सोशल मीडिया कैंपेन, लाइव क्लास और सॉफ्टवेयर की झलकियाँ")
+                ),
+
+                e("div", { className: "grid md:grid-cols-3 gap-5" },
+                    [
+                        {
+                            img: "/static/gallery/work1.jpg",
+                            tag: "🗳️ चुनावी पोस्टर एवं ब्रांडिंग",
+                            title: "विधानसभा एवं पंचायत जनसंपर्क पोस्टर डिज़ाइन",
+                            desc: "उच्च गुणवत्ता वाले HD प्रचार पोस्टर और सोशल मीडिया क्रिएटिव्स"
+                        },
+                        {
+                            img: "/static/gallery/work2.jpg",
+                            tag: "💻 फुल-स्टैक सॉफ्टवेयर",
+                            title: "SmartHRMS एवं क्लीनिक मैनेजमेंट डैशबोर्ड",
+                            desc: "मोबाइल और कंप्यूटर पर चलने वाले आधुनिक क्लाउड सॉफ्टवेयर"
+                        },
+                        {
+                            img: "/static/gallery/work3.jpg",
+                            tag: "🎓 ऑनलाइन कोडिंग क्लास",
+                            title: "Python, FastAPI & AI लाइव प्रैक्टिकल बैच",
+                            desc: "छात्रों को जीरो से लाइव प्रोजेक्ट बनाने का प्रशिक्षण"
+                        }
+                    ].map((item, idx) => e("div", { key: idx, className: "rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden space-y-3" },
+                        e("img", {
+                            src: item.img,
+                            alt: item.title,
+                            onError: (ev) => { ev.target.src = "https://unsplash.com"; },
+                            style: { width: "100%", height: "200px", objectFit: "cover" }
+                        }),
+                        e("div", { className: "p-4 space-y-1.5" },
+                            e("span", { className: "text-xs text-amber-400 font-bold" }, item.tag),
+                            e("h4", { className: "text-base font-bold text-white" }, item.title),
+                            e("p", { className: "text-xs text-slate-400" }, item.desc)
+                        )
+                    ))
+                )
+            ),
+
+            
+            tab === "contract" && e("div", { className: "glass rounded-3xl p-8 border border-emerald-500/40 space-y-6" },
+                e("div", { className: "text-center" },
+                    e("span", { className: "px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold" }, "⚖️ DIGITAL SERVICE AGREEMENT (IT ACT 2000 COMPLIANT)"),
+                    e("h3", { className: "text-2xl font-extrabold text-white mt-2 mb-1" }, "📜 SamTech Digital — ऑनलाइन कार्य अनुबंध (Client E-Contract)"),
+                    e("p", { className: "text-sm text-slate-400" }, "कार्य प्रारंभ करने से पहले नीचे दी गई शर्तों को पढ़ें और अपना डिजिटल हस्ताक्षर दर्ज करें")
+                ),
+
+                // एजेंसी की स्पष्ट शर्तें (Terms & Conditions Box)
+                e("div", { className: "p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 text-xs text-slate-300 leading-relaxed" },
+                    e("h4", { className: "text-sm font-bold text-amber-400 mb-2" }, "📌 कार्य की मुख्य शर्तें (Terms & Conditions):"),
+                    e("p", null, "1. भुगतान शर्त (Payment Policy): कार्य शुरू करने से पहले कुल तय राशि का 50% एडवांस देय होगा, और शेष 50% प्रोजेक्ट डिलीवरी / लाइव होने के समय देय होगा।"),
+                    e("p", null, "2. समय-सीमा व सामग्री (Timeline & Content): क्लाइंट द्वारा आवश्यक डेटा, फ़ोटो, लोगो या विवरण समय पर उपलब्ध कराने के बाद ही डिलीवरी समय-सीमा लागू होगी।"),
+                    e("p", null, "3. संशोधन (Revisions): प्रोजेक्ट के दौरान अधिकतम 2 निःशुल्क डिज़ाइन/फ़ीचर संशोधन (Minor Revisions) शामिल हैं; अतिरिक्त नए मॉड्यूल के लिए अलग शुल्क लागू होगा।"),
+                    e("p", null, "4. चुनावी व कानूनी जिम्मेदारी (Compliance): Bulk SMS, Voice Call या किसी भी प्रचार सामग्री की विषय-वस्तु (Content) और चुनाव आयोग / TRAI नियमों के अनुपालन की पूर्ण जिम्मेदारी क्लाइंट की होगी।"),
+                    e("p", null, "5. गोपनीयता व स्वामित्व (Confidentiality & IP): पूर्ण भुगतान प्राप्त होने के बाद वेबसाइट/सॉफ्टवेयर का उपयोग अधिकार क्लाइंट को हस्तांतरित होगा।")
+                ),
+
+                // क्लाइंट डिजिटल साइन फॉर्म
+                e("form", { onSubmit: submitContract, className: "grid md:grid-cols-2 gap-4" },
+                    e("input", { type: "text", required: true, placeholder: "क्लाइंट का पूरा नाम *", value: contractForm.client_name, onChange: ev => setContractForm({ ...contractForm, client_name: ev.target.value }) }),
+                    e("input", { type: "text", placeholder: "कंपनी / स्कूल / क्लीनिक / दल का नाम", value: contractForm.organization, onChange: ev => setContractForm({ ...contractForm, organization: ev.target.value }) }),
+                    e("input", { type: "tel", required: true, placeholder: "मोबाइल / WhatsApp नंबर *", value: contractForm.phone, onChange: ev => setContractForm({ ...contractForm, phone: ev.target.value }) }),
+                    e("select", { value: contractForm.service_name, onChange: ev => setContractForm({ ...contractForm, service_name: ev.target.value }) },
+                        e("option", null, "React + Python Full-Stack Software"),
+                        e("option", null, "Bulk Voice Call, SMS & Election Tech"),
+                        e("option", null, "Digital Media & Social Branding"),
+                        e("option", null, "Website & Cloud Deployment Package")
+                    ),
+                    e("input", { type: "text", placeholder: "तय कुल राशि (जैसे: ₹15,000 + GST)", value: contractForm.agreed_amount, onChange: ev => setContractForm({ ...contractForm, agreed_amount: ev.target.value }) }),
+                    e("input", { type: "text", required: true, placeholder: "डिजिटल हस्ताक्षर (अपना पूरा नाम लिखें) *", value: contractForm.digital_signature, onChange: ev => setContractForm({ ...contractForm, digital_signature: ev.target.value }) }),
+
+                    e("label", { className: "md:col-span-2 flex items-center gap-3 p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 cursor-pointer" },
+                        e("input", {
+                            type: "checkbox",
+                            checked: contractForm.accepted,
+                            onChange: ev => setContractForm({ ...contractForm, accepted: ev.target.checked }),
+                            style: { width: "18px", height: "18px" }
+                        }),
+                        "मैं प्रमाणित करता/करती हूँ कि मैंने SamTech Digital की उपरोक्त सभी शर्तों को पढ़ व समझ लिया है और मैं इनसे पूर्णतः सहमत हूँ।"
+                    ),
+
+                    e("button", { type: "submit", className: "md:col-span-2 py-3.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm" }, "✍️ डिजिटल कॉन्ट्रैक्ट स्वीकार करें और WhatsApp पर कॉपी भेजें")
                 )
             ),
 

@@ -94,6 +94,20 @@ def init_db():
             summary TEXT
         )
     """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS contracts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            signed_at TEXT,
+            client_name TEXT NOT NULL,
+            organization TEXT,
+            phone TEXT NOT NULL,
+            service_name TEXT NOT NULL,
+            agreed_amount TEXT,
+            digital_signature TEXT NOT NULL,
+            client_ip TEXT
+        )
+    """)
+
     cur.execute("SELECT COUNT(*) FROM teachers")
     if cur.fetchone()[0] == 0:
         cur.execute("""
@@ -377,7 +391,38 @@ def delete_podcast(podcast_id: int, x_auth_token: str = Header(None)):
     conn.close()
     return {"message": "पॉडकास्ट एपिसोड हटा दिया गया है!"}
 
+class ContractCreate(BaseModel):
+    client_name: str
+    organization: str = ""
+    phone: str
+    service_name: str
+    agreed_amount: str = ""
+    digital_signature: str
 
+@app.post("/api/contracts")
+def sign_contract(c: ContractCreate, request: Request):
+    check_rate_limit(request)
+    conn = get_db()
+    cur = conn.cursor()
+    now_str = datetime.now().strftime("%d-%m-%Y %I:%M %p")
+    ip_addr = request.client.host if request.client else "unknown"
+    cur.execute(
+        "INSERT INTO contracts (signed_at, client_name, organization, phone, service_name, agreed_amount, digital_signature, client_ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (now_str, c.client_name.strip(), c.organization.strip(), c.phone.strip(), c.service_name.strip(), c.agreed_amount.strip(), c.digital_signature.strip(), ip_addr)
+    )
+    conn.commit()
+    conn.close()
+    return {"message": "डिजिटल सर्विस कॉन्ट्रैक्ट सफलतापूर्वक साइन हो गया है!", "signed_at": now_str}
+
+@app.get("/api/contracts")
+def list_contracts(x_auth_token: str = Header(None)):
+    verify_staff(x_auth_token)
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM contracts ORDER BY id DESC")
+    rows = [dict(r) for r in cur.fetchall()]
+    conn.close()
+    return rows
 
 
 from fastapi import Request
