@@ -339,9 +339,9 @@ function App() {
         });
         if (res.ok) {
             const msg = "नमस्ते SamTech Digital,\nनाम: " + form.client_name + "\nशहर: " + form.city + "\nमोबाइल: " + form.phone + "\nसेवा: " + form.service + "\nबजट: " + form.budget;
-            // window.open("https://whatsapp.com" + encodeURIComponent(msg), "_blank");
-            const waBase = "https://whatsapp.com" + "send?phone=9176199533**&text=";
-            window.open(waBase + encodeURIComponent(msg), "_blank");
+            const waUrl = "https://api.whatsapp." + "com/send?phone=9176199533**&text=" + encodeURIComponent(msg);
+            window.location.href = waUrl;
+
 
             setForm({ ...form, client_name: "", city: "", phone: "" });
             alert("✅ आपकी इंक्वायरी FastAPI सर्वर पर सुरक्षित हो गई है!");
