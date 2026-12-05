@@ -71,6 +71,19 @@ def init_db():
             summary TEXT
         )
     """)
+    cur.execute("SELECT COUNT(*) FROM teachers")
+    if cur.fetchone()[0] == 0:
+        cur.execute("""
+            INSERT INTO teachers (name, subject, qualification, fee, live_link)
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            "सुधीर कुमार मिश्रा (Sudhir Sir)",
+            "Python, FastAPI, React & AI Coding (Zero to Project)",
+            "B.Tech (CS/IT) • Full-Stack & AI Engineer",
+            "₹999/ घंटे (Live + Project)",
+            "https://google.com"
+        ))
+
 
 
 
