@@ -69,6 +69,9 @@ def serve_static(filename: str):
         media_type = "text/css"
     elif filename.endswith(".mp4"):
         media_type = "video/mp4"
+    elif filename.endswith(".png"):
+        media_type = "image/png"
+
     with open(file_path, "rb") as f:
         return Response(content=f.read(), media_type=media_type)
 
