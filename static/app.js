@@ -916,13 +916,39 @@ function App() {
                 e("div", { className: "grid md:grid-cols-2 gap-6" },
                     podcasts.length === 0
                         ? e("p", { className: "text-sm text-slate-400" }, "पहला पॉडकास्ट एपिसोड जल्द ही यहाँ प्रसारित होगा।")
-                        : podcasts.map(p => e("div", { key: p.id, className: "p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3" },
-                            e("span", { className: "text-xs text-rose-400 font-bold" }, "🎙️ EPISODE • " + p.created_at),
-                            e("h4", { className: "text-lg font-bold text-white" }, p.title),
-                            e("p", { className: "text-xs text-amber-400 font-bold" }, "अतिथि: " + p.guest_name),
-                            p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary),
-                            e("a", { href: p.media_url, target: "_blank", className: "inline-block px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold" }, "▶️ एपिसोड देखें / सुनें")
-                        ))
+                        // : podcasts.map(p => e("div", { key: p.id, className: "p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3" },
+                        //     e("span", { className: "text-xs text-rose-400 font-bold" }, "🎙️ EPISODE • " + p.created_at),
+                        //     e("h4", { className: "text-lg font-bold text-white" }, p.title),
+                        //     e("p", { className: "text-xs text-amber-400 font-bold" }, "अतिथि: " + p.guest_name),
+                        //     p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary),
+                        //     e("a", { href: p.media_url, target: "_blank", className: "inline-block px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold" }, "▶️ एपिसोड देखें / सुनें")
+                        // ))
+                        : podcasts.map(p => {
+                            // YouTube लिंक से Video ID निकालना ताकि सीधे पेज पर चले
+                            let ytId = "";
+                            if (p.media_url.includes("v=")) {
+                                ytId = p.media_url.split("v=")[1].split("&")[0];
+                            } else if (p.media_url.includes("youtu.be/")) {
+                                ytId = p.media_url.split("youtu.be/")[1].split("?")[0];
+                            } else if (p.media_url.includes("/live/")) {
+                                ytId = p.media_url.split("/live/")[1].split("?")[0];
+                            }
+
+                            return e("div", { key: p.id, className: "p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3" },
+                                e("span", { className: "text-xs text-rose-400 font-bold" }, "🔴 LIVE / EPISODE • " + p.created_at),
+                                e("h4", { className: "text-lg font-bold text-white" }, p.title),
+                                e("p", { className: "text-xs text-amber-400 font-bold" }, "अतिथि: " + p.guest_name),
+                                ytId ? e("iframe", {
+                                    src: "https://www.youtube." + "com/embed/" + ytId,
+
+                                    style: { width: "100%", height: "215px", borderRadius: "12px", border: "1px solid #334155" },
+                                    allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+                                    allowFullScreen: true
+                                }) : e("audio", { controls: true, src: p.media_url, style: { width: "100%" } }),
+                                p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary)
+                            );
+                        })
+
                 )
             ),
 
