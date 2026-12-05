@@ -279,7 +279,7 @@ function App() {
         ctx.fillRect(10, 608, 580, 32);
         ctx.fillStyle = "#facc15";
         ctx.font = "bold 13px sans-serif";
-        ctx.fillText("डिजिटल पोस्टर निर्माण: SamTech Digital | संपर्क: +91 7619953316", 300, 629);
+        ctx.fillText("डिजिटल पोस्टर निर्माण: SamTech Digital | संपर्क: +91 76199533**", 300, 629);
     }
 
     function wrapPosterLines(ctx, text, x, y, maxWidth, lineHeight) {
@@ -340,7 +340,7 @@ function App() {
         if (res.ok) {
             const msg = "नमस्ते SamTech Digital,\nनाम: " + form.client_name + "\nशहर: " + form.city + "\nमोबाइल: " + form.phone + "\nसेवा: " + form.service + "\nबजट: " + form.budget;
             // window.open("https://whatsapp.com" + encodeURIComponent(msg), "_blank");
-            const waBase = "https://whatsapp.com" + "send?phone=917619953316&text=";
+            const waBase = "https://whatsapp.com" + "send?phone=9176199533**&text=";
             window.open(waBase + encodeURIComponent(msg), "_blank");
 
             setForm({ ...form, client_name: "", city: "", phone: "" });
@@ -385,7 +385,7 @@ function App() {
         // LIVE ANIMATED MARQUEE BANNER
         e("div", { className: "marquee-strip" },
             e("div", { className: "marquee-content" },
-                "📢 लाइव डिजिटल प्रचार अपडेट: आगामी यूपी विधानसभा एवं पंचायत चुनाव के लिए 50,000+ Bulk Voice Call (OBD), Official SMS, बूथ वोटर स्लिप व दैनिक HD पोस्टर अभियान जारी है — अभी अपना क्षेत्र सुरक्षित करें: +91 7619953316 🚀"
+                "📢 लाइव डिजिटल प्रचार अपडेट: आगामी यूपी विधानसभा एवं पंचायत चुनाव के लिए 50,000+ Bulk Voice Call (OBD), Official SMS, बूथ वोटर स्लिप व दैनिक HD पोस्टर अभियान जारी है — अभी अपना क्षेत्र सुरक्षित करें: +91 76199533** 🚀"
             )
         ),
                 // LIVE SERVICES MARQUEE TICKER
@@ -402,7 +402,7 @@ function App() {
             }
         },
             e("div", { className: "marquee-content", style: { animationDuration: "28s" } },
-                "⚡ हमारी प्रमुख सेवाएं: 🎨 दैनिक HD पोस्टर एवं रील्स एडिटिंग  •  📞 50,000+ Bulk Voice Call (OBD) व Official SMS  •  🗳️ बूथ वोटर लिस्ट सर्च व मतदान पर्ची  •  💻 स्कूल, हॉस्पिटल व बिज़नेस वेबसाइट  •  🏢 SmartHRMS (हाज़िरी व सैलरी स्लिप सॉफ्टवेयर)  •  💳 डिजिटल विज़िटिंग कार्ड व UPI रसीद पोर्टल — संपर्क: +91 7619953316 ⚡"
+                "⚡ हमारी प्रमुख सेवाएं: 🎨 दैनिक HD पोस्टर एवं रील्स एडिटिंग  •  📞 50,000+ Bulk Voice Call (OBD) व Official SMS  •  🗳️ बूथ वोटर लिस्ट सर्च व मतदान पर्ची  •  💻 स्कूल, हॉस्पिटल व बिज़नेस वेबसाइट  •  🏢 SmartHRMS (हाज़िरी व सैलरी स्लिप सॉफ्टवेयर)  •  💳 डिजिटल विज़िटिंग कार्ड व UPI रसीद पोर्टल — संपर्क: +91 76199533** ⚡"
             )
         ),
 
@@ -477,7 +477,7 @@ function App() {
                     e("p", { className: "text-slate-400 max-w-2xl mx-auto mb-8" }, "SamTech Digital (सुधीर एवं अमित) — व्यापार, स्कूल, क्लीनिक और चुनावी अभियानों के लिए हाई-स्पीड सॉफ्टवेयर, Bulk Voice/SMS और डिजिटल ब्रांडिंग समाधान।"),
                     e("div", { className: "flex flex-wrap justify-center gap-4" },
                         e("button", { onClick: () => setTab("contact"), className: "px-6 py-3 rounded-xl bg-blue-600 font-bold text-white" }, "🚀 प्रोजेक्ट / प्रचार बुक करें"),
-                        e("a", { href: "tel:+917619953316", className: "px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold" }, "📞 +91 7619953316")
+                        e("a", { href: "tel:+9176199533**", className: "px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold" }, "📞 +91 76199533**")
                     )
                 ),
                 e("div", { className: "grid md:grid-cols-3 gap-6" },
@@ -541,12 +541,12 @@ function App() {
 
                 e("div", { className: "grid md:grid-cols-2 gap-6" },
                     e("div", { className: "glass rounded-2xl p-6 border-l-4 border-orange-500" },
-                        e("h4", { className: "text-lg font-bold text-blue-400" }, "सुधीर कुमार मिश्रा (Sudhir Kumar Mishra)"),
+                        e("h4", { className: "text-lg font-bold text-blue-400" }, "सैम (Sam)"),
                         e("p", { className: "text-xs text-amber-400 font-bold mb-2" }, "Co-Founder & Full-Stack Tech Architect (B.Tech)"),
                         e("p", { className: "text-sm text-slate-300" }, "React, Python FastAPI सॉफ्टवेयर डेवलपमेंट, डेटा ऑटोमेशन और Bulk Campaign इंफ्रास्ट्रक्चर।")
                     ),
                     e("div", { className: "glass rounded-2xl p-6 border-l-4 border-blue-500" },
-                        e("h4", { className: "text-lg font-bold text-blue-400" }, "अमित (Amit)"),
+                        e("h4", { className: "text-lg font-bold text-blue-400" }, "जॉन (John)"),
                         e("p", { className: "text-xs text-amber-400 font-bold mb-2" }, "Co-Founder & Client Operations Head"),
                         e("p", { className: "text-sm text-slate-300" }, "क्लाइंट रिलेशनशिप, फील्ड मार्केटिंग, मीडिया समन्वय और बिज़नेस विस्तार।")
                     )
@@ -957,7 +957,7 @@ function App() {
 
 
 
-        e("footer", { className: "text-center py-6 border-t border-slate-900 text-xs text-slate-500" }, "© 2026 SamTech Digital | React 18 & Python FastAPI | Founders: Sudhir & Amit"),
+        e("footer", { className: "text-center py-6 border-t border-slate-900 text-xs text-slate-500" }, "© 2026 SamTech Digital | React 18 & Python FastAPI | Founders: Sam & John"),
                 
         // SIDE FLOATING LIVE VIDEO WIDGET
         showVideo ? e("div", { className: "side-video-box" },
