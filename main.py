@@ -30,6 +30,17 @@ def init_db():
             status TEXT DEFAULT 'New'
         )
     """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS partner_tasks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT,
+            assigned_to TEXT DEFAULT 'Amit',
+            task_title TEXT NOT NULL,
+            client_info TEXT,
+            status TEXT DEFAULT 'Pending'
+        )
+    """)
+
     conn.commit()
     conn.close()
 
@@ -118,6 +129,42 @@ def toggle_lead_status(lead_id: int, x_admin_token: str = Header(None)):
     conn.commit()
     conn.close()
     return {"status": new_status}
+
+class TaskCreate(BaseModel):
+    task_title: str
+    client_info: str = ""
+
+@app.get("/api/tasks")
+def get_tasks():
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM partner_tasks ORDER BY id DESC")
+    rows = [dict(r) for r in cur.fetchall()]
+    conn.close()
+    return rows
+
+@app.post("/api/tasks")
+def add_task(task: TaskCreate, x_admin_token: str = Header(None)):
+    if x_admin_token != ADMIN_SECRET:
+        raise HTTPException(status_code=401, detail="केवल Admin नया टास्क जोड़ सकते हैं")
+    conn = get_db()
+    cur = conn.cursor()
+    now_str = datetime.now().strftime("%d-%m-%Y %I:%M %p")
+    cur.execute("INSERT INTO partner_tasks (created_at, task_title, client_info) VALUES (?, ?, ?)",
+                (now_str, task.task_title.strip(), task.client_info.strip()))
+    conn.commit()
+    conn.close()
+    return {"message": "अमित जी के लिए नया टास्क जुड़ गया!"}
+
+@app.patch("/api/tasks/{task_id}/done")
+def complete_task(task_id: int):
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("UPDATE partner_tasks SET status = 'Completed' WHERE id = ?", (task_id,))
+    conn.commit()
+    conn.close()
+    return {"status": "Completed"}
+
 from fastapi import Request
 from fastapi.responses import PlainTextResponse
 import traceback

@@ -14,6 +14,218 @@ function App() {
     const [isAdmin, setIsAdmin] = useState(false);
     const [leads, setLeads] = useState([]);
     const [showVideo, setShowVideo] = useState(true);
+        const [tasks, setTasks] = useState([]);
+    const [newTask, setNewTask] = useState({ task_title: "", client_info: "" });
+    const [partnerAuth, setPartnerAuth] = useState(false);
+    const [partnerPin, setPartnerPin] = useState("");
+
+    async function loadTasks() {
+        const res = await fetch("/api/tasks");
+        if (res.ok) setTasks(await res.json());
+    }
+
+    async function createPartnerTask(ev) {
+        ev.preventDefault();
+        if (!newTask.task_title) return;
+        const res = await fetch("/api/tasks", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Admin-Token": token },
+            body: JSON.stringify(newTask)
+        });
+        if (res.ok) {
+            setNewTask({ task_title: "", client_info: "" });
+            loadTasks();
+            alert("✅ अमित जी के पोर्टल पर नया टास्क जुड़ गया!");
+        }
+    }
+
+    async function markTaskDone(id) {
+        await fetch("/api/tasks/" + id + "/done", { method: "PATCH" });
+        loadTasks();
+    }
+
+
+        const [poster, setPoster] = useState({
+        mode: "birthday", // birthday | tribute | festival
+        mainName: "Advin  'john'",
+        titleBadge: "जन्मदिन की हार्दिक शुभकामनाएं एवं बधाई",
+        message: "भगवान भोलेनाथ से प्रार्थना है कि आपके जीवन में सदैव खुशियाँ, सफलता और समृद्धि बनी रहे।",
+        senderName: "alexa' — 377 विधानसभा जहूराबाद, गाज़ीपुर",
+        mainPhoto: null,
+        senderPhoto: null
+    });
+
+    function handleDualPhoto(ev, key) {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (event) {
+            const img = new Image();
+            img.onload = function () {
+                setPoster(prev => {
+                    const updated = { ...prev, [key]: img };
+                    setTimeout(() => drawPromoCanvas(updated), 50);
+                    return updated;
+                });
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function drawPromoCanvas(data = poster) {
+        const canvas = document.getElementById("samtechPosterCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        // 1. अवसर के अनुसार बैकग्राउंड (जन्मदिन / श्रद्धांजलि / त्योहार)
+        const grad = ctx.createLinearGradient(0, 0, 600, 650);
+        if (data.mode === "tribute") {
+            grad.addColorStop(0, "#7c2d12");
+            grad.addColorStop(0.5, "#1c1917");
+            grad.addColorStop(1, "#451a03");
+        } else if (data.mode === "festival") {
+            grad.addColorStop(0, "#ea580c");
+            grad.addColorStop(0.5, "#fef3c7");
+            grad.addColorStop(1, "#15803d");
+        } else {
+            // Birthday Warm Golden & Cream Layout
+            grad.addColorStop(0, "#f59e0b");
+            grad.addColorStop(0.45, "#fef9c3");
+            grad.addColorStop(1, "#fde047");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 600, 650);
+
+        // 2. बाहरी सुनहरा/लाल फ्रेम बॉर्डर
+        ctx.strokeStyle = data.mode === "tribute" ? "#facc15" : "#b91c1c";
+        ctx.lineWidth = 10;
+        ctx.strokeRect(10, 10, 580, 630);
+
+        // 3. बाईं तरफ मुख्य व्यक्ति की बड़ी पोर्ट्रेट फोटो (इमेज की तरह)
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(24, 35, 235, 340, 18);
+        ctx.fillStyle = "#1e293b";
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = data.mode === "tribute" ? "#facc15" : "#dc2626";
+        ctx.stroke();
+        ctx.clip();
+
+        if (data.mainPhoto) {
+            ctx.drawImage(data.mainPhoto, 24, 35, 235, 340);
+        } else {
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "bold 16px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("मुख्य व्यक्ति की फोटो", 141, 205);
+        }
+        ctx.restore();
+
+        // 4. दाईं तरफ शीर्ष लाल/सुनहरा रिबन बैज
+        ctx.fillStyle = data.mode === "tribute" ? "#dc2626" : "#b91c1c";
+        ctx.fillRect(275, 38, 300, 44);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 16px sans-serif";
+        ctx.textAlign = "center";
+        const topLabel = data.mode === "tribute" ? "🪔 भावपूर्ण श्रद्धांजलि 🪔" : (data.mode === "festival" ? "🎉 हार्दिक शुभकामनाएं 🎉" : "🎂 टीम के अभिन्न अंग एवं प्रिय 🎂");
+        ctx.fillText(topLabel, 425, 66);
+
+        // 5. मुख्य व्यक्ति का बड़ा नाम (मोटे अक्षरों में)
+        ctx.fillStyle = data.mode === "tribute" ? "#facc15" : "#1e3a8a";
+        ctx.font = "bold 28px sans-serif";
+        ctx.fillText(data.mainName.substring(0, 24), 425, 130);
+
+        // 6. मुख्य शीर्षक (जन्मदिन / श्रद्धांजलि / त्योहार)
+        ctx.fillStyle = data.mode === "tribute" ? "#ffffff" : "#dc2626";
+        ctx.font = "bold 22px sans-serif";
+        wrapPosterLines(ctx, data.titleBadge, 425, 175, 290, 28);
+
+        // 7. भावनात्मक संदेश / प्रार्थना
+        ctx.fillStyle = data.mode === "tribute" ? "#e7e5e4" : "#1f2937";
+        ctx.font = "bold 15px sans-serif";
+        wrapPosterLines(ctx, data.message, 425, 255, 290, 22);
+
+        // 8. दाईं तरफ नीचे सजावटी प्रतीक (केक / दीपक / फूल)
+        ctx.font = "44px sans-serif";
+        const symbol = data.mode === "tribute" ? "🪔💐🙏" : (data.mode === "festival" ? "🇮🇳✨🌺" : "🎂🌹💐");
+        ctx.fillText(symbol, 425, 375);
+
+        // 9. निवेदक / सौजन्यकर्ता की फोटो (दाएँ नीचे कोने में)
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(515, 470, 52, 0, Math.PI * 2);
+        ctx.fillStyle = "#0f172a";
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#facc15";
+        ctx.stroke();
+        ctx.clip();
+
+        if (data.senderPhoto) {
+            ctx.drawImage(data.senderPhoto, 463, 418, 104, 104);
+        } else {
+            ctx.fillStyle = "#facc15";
+            ctx.font = "bold 11px sans-serif";
+            ctx.fillText("निवेदक फोटो", 515, 474);
+        }
+        ctx.restore();
+
+        // 10. शुभकामना / निवेदक टेक्स्ट बॉक्स (बाएँ नीचे)
+        ctx.fillStyle = data.mode === "tribute" ? "rgba(255,255,255,0.12)" : "rgba(185, 28, 28, 0.12)";
+        ctx.fillRect(24, 415, 420, 105);
+        ctx.fillStyle = data.mode === "tribute" ? "#fde047" : "#991b1b";
+        ctx.font = "bold 17px sans-serif";
+        ctx.fillText(data.mode === "tribute" ? "ईश्वर पुण्य आत्मा को शांति दें" : "सदैव सुखी रहें, निरंतर आगे बढ़ें...", 234, 455);
+        ctx.fillStyle = data.mode === "tribute" ? "#ffffff" : "#111827";
+        ctx.font = "14px sans-serif";
+        ctx.fillText("सौजन्य: SamTech Digital Studio", 234, 490);
+
+        // 11. निचली चौड़ी लाल-सुनहरी पट्टी (Footer Strip — इमेज की तरह)
+        ctx.fillStyle = "#b91c1c";
+        ctx.fillRect(14, 540, 572, 62);
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(14, 540, 572, 62);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 19px sans-serif";
+        ctx.fillText(data.senderName.substring(0, 44), 300, 578);
+
+        // 12. सबसे नीचे आपका ब्रांड वॉटरमार्क
+        ctx.fillStyle = "#090d16";
+        ctx.fillRect(10, 608, 580, 32);
+        ctx.fillStyle = "#facc15";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText("डिजिटल पोस्टर निर्माण: SamTech Digital | संपर्क: +91 7619953316", 300, 629);
+    }
+
+    function wrapPosterLines(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(" ");
+        let line = "";
+        for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + " ";
+            if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                ctx.fillText(line, x, y);
+                line = words[n] + " ";
+                y += lineHeight;
+            } else {
+                line = testLine;
+            }
+        }
+        ctx.fillText(line, x, y);
+    }
+
+
+    function downloadPromoPoster() {
+        const canvas = document.getElementById("samtechPosterCanvas");
+        const a = document.createElement("a");
+        a.download = "SamTech-Festival-Poster.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+    }
+
 
 
     const services = [
@@ -95,6 +307,24 @@ function App() {
                 "📢 लाइव डिजिटल प्रचार अपडेट: आगामी यूपी विधानसभा एवं पंचायत चुनाव के लिए 50,000+ Bulk Voice Call (OBD), Official SMS, बूथ वोटर स्लिप व दैनिक HD पोस्टर अभियान जारी है — अभी अपना क्षेत्र सुरक्षित करें: +91 7619953316 🚀"
             )
         ),
+                // LIVE SERVICES MARQUEE TICKER
+        e("div", {
+            style: {
+                background: "#0f172a",
+                color: "#facc15",
+                fontSize: "0.84rem",
+                fontWeight: "700",
+                padding: "0.45rem 0",
+                overflow: "hidden",
+                whiteSpace: "nowrap",
+                borderBottom: "1px solid #1e293b"
+            }
+        },
+            e("div", { className: "marquee-content", style: { animationDuration: "28s" } },
+                "⚡ हमारी प्रमुख सेवाएं: 🎨 दैनिक HD पोस्टर एवं रील्स एडिटिंग  •  📞 50,000+ Bulk Voice Call (OBD) व Official SMS  •  🗳️ बूथ वोटर लिस्ट सर्च व मतदान पर्ची  •  💻 स्कूल, हॉस्पिटल व बिज़नेस वेबसाइट  •  🏢 SmartHRMS (हाज़िरी व सैलरी स्लिप सॉफ्टवेयर)  •  💳 डिजिटल विज़िटिंग कार्ड व UPI रसीद पोर्टल — संपर्क: +91 7619953316 ⚡"
+            )
+        ),
+
 
         // NAVBAR WITH CUSTOM SVG LOGO
         e("nav", { className: "sticky top-0 z-50 glass border-b border-slate-800 px-6 py-4" },
@@ -119,13 +349,23 @@ function App() {
                 e("div", { className: "flex items-center gap-3 text-sm font-bold" },
                     e("button", { onClick: () => setTab("home"), className: "px-3 py-1.5 rounded-lg " + (tab === "home" ? "bg-blue-600 text-white" : "text-slate-300") }, "होम व सेवाएं"),
                     e("button", { onClick: () => setTab("contact"), className: "px-3 py-1.5 rounded-lg " + (tab === "contact" ? "bg-orange-600 text-white" : "text-slate-300") }, "कोटेशन लें"),
-                    e("button", { onClick: () => setTab("admin"), className: "px-3 py-1.5 rounded-lg " + (tab === "admin" ? "bg-amber-500 text-slate-950" : "text-amber-400") }, "🔐 Admin")
+                    e("button", {
+                    onClick: () => { setTab("partner"); loadTasks(); },
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "partner" ? "bg-indigo-600 text-white" : "text-indigo-400")
+                    }, "🤝 Partner Hub"),
+
+                    e("button", { onClick: () => setTab("admin"), className: "px-3 py-1.5 rounded-lg " + (tab === "admin" ? "bg-amber-500 text-slate-950" : "text-amber-400") }, "🔐 Admin"),
+                    e("button", {
+                    onClick: () => { setTab("poster"); setTimeout(() => drawPromoCanvas(), 50); },
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "poster" ? "bg-emerald-500 text-slate-950" : "text-emerald-400")
+                    }, "🎨 मुफ़्त पोस्टर"),
+
                 )
             )
         ),
 
 
-                // MAIN
+        // MAIN
         e("main", { className: "flex-1 max-w-6xl w-full mx-auto px-5 py-10" },
             tab === "home" && e("div", { className: "space-y-12" },
                 e("section", { className: "glass rounded-3xl p-8 sm:p-12 text-center border border-blue-500/30" },
@@ -150,6 +390,52 @@ function App() {
                         e("button", { onClick: () => { setForm({ ...form, service: s.title }); setTab("contact"); }, className: "w-full py-2.5 rounded-xl bg-slate-800 hover:bg-blue-600 font-bold text-sm" }, "अभी चुनें →")
                     ))
                 ),
+                // DETAILED SERVICES CATALOG SECTION
+                e("section", { className: "glass rounded-3xl p-8 border border-slate-800" },
+                    e("div", { className: "text-center mb-8" },
+                        e("h3", { className: "text-2xl font-extrabold text-white mb-2" }, "📋 हमारी संपूर्ण सेवाओं की विस्तृत सूची (Service Catalog)"),
+                        e("p", { className: "text-sm text-slate-400" }, "एक ही छत के नीचे डिजिटल मार्केटिंग, बल्क कम्युनिकेशन और आधुनिक सॉफ्टवेयर समाधान")
+                    ),
+                    e("div", { className: "grid md:grid-cols-2 gap-6" },
+                        e("div", { className: "p-5 rounded-2xl bg-slate-900/80 border border-slate-800" },
+                            e("h4", { className: "text-lg font-bold text-amber-400 mb-3" }, "1. डिजिटल मीडिया एवं सोशल ब्रांडिंग"),
+                            e("ul", { className: "space-y-2 text-sm text-slate-300" },
+                                e("li", null, "• दैनिक HD त्योहार एवं जनसंपर्क पोस्टर डिज़ाइन"),
+                                e("li", null, "• Instagram, Facebook व YouTube के लिए प्रमोशनल रील्स एडिटिंग"),
+                                e("li", null, "• व्यापार व प्रत्याशी का क्लिक-टू-कॉल डिजिटल विज़िटिंग कार्ड"),
+                                e("li", null, "• Google Business प्रोफाइल सेटअप एवं लोकल डिजिटल प्रचार")
+                            )
+                        ),
+                        e("div", { className: "p-5 rounded-2xl bg-slate-900/80 border border-slate-800" },
+                            e("h4", { className: "text-lg font-bold text-orange-400 mb-3" }, "2. बल्क वॉइस कॉल, SMS एवं चुनाव वॉर-रूम"),
+                            e("ul", { className: "space-y-2 text-sm text-slate-300" },
+                                e("li", null, "• 50,000+ मतदाताओं तक प्रत्याशी की अपनी आवाज़ में Voice Call (OBD)"),
+                                e("li", null, "• TRAI DLT रजिस्ट्रेशन एवं नाम से Official Bulk SMS अभियान"),
+                                e("li", null, "• बूथ-लेवल वोटर लिस्ट सर्च इंजन एवं रंगीन HD मतदान पर्ची"),
+                                e("li", null, "• मोबाइल नंबर डेटा क्लीनिंग और लाइव डिलीवरी रिपोर्टिंग")
+                            )
+                        ),
+                        e("div", { className: "p-5 rounded-2xl bg-slate-900/80 border border-slate-800" },
+                            e("h4", { className: "text-lg font-bold text-blue-400 mb-3" }, "3. बिज़नेस वेबसाइट एवं ई-कॉमर्स विकास"),
+                            e("ul", { className: "space-y-2 text-sm text-slate-300" },
+                                e("li", null, "• स्कूल, कॉलेज, अस्पताल व शोरूम के लिए आधुनिक वेबसाइट"),
+                                e("li", null, "• ऑनलाइन बुकिंग फॉर्म, UPI QR पेमेंट एवं ऑटोमेटिक रसीद पोर्टल"),
+                                e("li", null, "• मोबाइल-फ्रेंडली तेज़ UI और SEO ऑप्टिमाइज़ेशन"),
+                                e("li", null, "• क्लाइंट लीड मैनेजमेंट (Admin CRM) डैशबोर्ड")
+                            )
+                        ),
+                        e("div", { className: "p-5 rounded-2xl bg-slate-900/80 border border-slate-800" },
+                            e("h4", { className: "text-lg font-bold text-emerald-400 mb-3" }, "4. कस्टम सॉफ्टवेयर एवं SaaS प्रोडक्ट्स"),
+                            e("ul", { className: "space-y-2 text-sm text-slate-300" },
+                                e("li", null, "• SmartHRMS Cloud: कर्मचारी हाज़िरी (Punch In/Out) व सैलरी स्लिप"),
+                                e("li", null, "• क्लीनिक एवं पैथोलॉजी लैब बिलिंग और मरीज़ रिकॉर्ड सॉफ्टवेयर"),
+                                e("li", null, "• Python एवं FastAPI आधारित कस्टम डेटा प्रोसेसिंग टूल्स"),
+                                e("li", null, "• 24x7 तकनीकी सहायता एवं क्लाउड मेंटेनेंस")
+                            )
+                        )
+                    )
+                ),
+
                 e("div", { className: "grid md:grid-cols-2 gap-6" },
                     e("div", { className: "glass rounded-2xl p-6 border-l-4 border-orange-500" },
                         e("h4", { className: "text-lg font-bold text-blue-400" }, "सुधीर कुमार मिश्रा (Sudhir Kumar Mishra)"),
@@ -183,6 +469,104 @@ function App() {
                     e("button", { type: "submit", className: "w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 font-extrabold text-white" }, "🚀 सबमिट करें और WhatsApp पर जुड़ें")
                 )
             ),
+
+                    tab === "poster" && e("div", { className: "glass rounded-3xl p-8 border border-amber-500/30" },
+                    e("h3", { className: "text-2xl font-extrabold text-center mb-2 text-amber-400" }, "🎨 मुफ़्त जनसंपर्क, जन्मदिन एवं श्रद्धांजलि पोस्टर स्टूडियो"),
+                    e("p", { className: "text-sm text-slate-400 text-center mb-6" }, "अवसर चुनें, दोनों फोटो अपलोड करें और १० सेकंड में असली यूपी जनसंपर्क स्टाइल HD पोस्टर डाउनलोड करें!"),
+                    e("div", { className: "grid md:grid-cols-2 gap-6 items-center" },
+                        e("div", { className: "space-y-3" },
+                            e("select", {
+                                value: poster.mode,
+                                onChange: ev => {
+                                    const m = ev.target.value;
+                                    const defaultTitle = m === "tribute" ? "का आकस्मिक निधन अत्यंत दुखद है, विनम्र श्रद्धांजलि" : (m === "festival" ? "की समस्त क्षेत्रवासियों को हार्दिक शुभकामनाएं" : "को जन्मदिन की हार्दिक शुभकामनाएं एवं बधाई");
+                                    const upd = { ...poster, mode: m, titleBadge: defaultTitle };
+                                    setPoster(upd);
+                                    drawPromoCanvas(upd);
+                                }
+                            },
+                                e("option", { value: "birthday" }, "🎂 जन्मदिन बधाई पोस्टर (Birthday Layout)"),
+                                e("option", { value: "tribute" }, "🪔 भावपूर्ण श्रद्धांजलि / पुण्यतिथि (Tribute Layout)"),
+                                e("option", { value: "festival" }, "🎉 त्योहार एवं जनसंपर्क शुभकामना (Festival Layout)")
+                            ),
+                            e("input", { type: "text", placeholder: "मुख्य व्यक्ति का नाम (जिनका जन्मदिन / श्रद्धांजलि है)", value: poster.mainName, onChange: ev => { const upd = { ...poster, mainName: ev.target.value }; setPoster(upd); drawPromoCanvas(upd); } }),
+                            e("input", { type: "text", placeholder: "मुख्य शीर्षक (बधाई / श्रद्धांजलि वाक्य)", value: poster.titleBadge, onChange: ev => { const upd = { ...poster, titleBadge: ev.target.value }; setPoster(upd); drawPromoCanvas(upd); } }),
+                            e("input", { type: "text", placeholder: "संदेश / प्रार्थना वाक्य", value: poster.message, onChange: ev => { const upd = { ...poster, message: ev.target.value }; setPoster(upd); drawPromoCanvas(upd); } }),
+                            e("input", { type: "text", placeholder: "नीचे पट्टी पर निवेदक का नाम व विधानसभा/क्षेत्र", value: poster.senderName, onChange: ev => { const upd = { ...poster, senderName: ev.target.value }; setPoster(upd); drawPromoCanvas(upd); } }),
+                            e("div", { className: "grid grid-cols-2 gap-3" },
+                                e("div", null,
+                                    e("label", { className: "text-xs text-amber-400 font-bold block mb-1" }, "1. मुख्य व्यक्ति की फोटो *"),
+                                    e("input", { type: "file", accept: "image/*", onChange: ev => handleDualPhoto(ev, "mainPhoto") })
+                                ),
+                                e("div", null,
+                                    e("label", { className: "text-xs text-emerald-400 font-bold block mb-1" }, "2. निवेदक की फोटो (नीचे कोने में)"),
+                                    e("input", { type: "file", accept: "image/*", onChange: ev => handleDualPhoto(ev, "senderPhoto") })
+                                )
+                            ),
+                            e("button", { onClick: downloadPromoPoster, className: "w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 font-extrabold text-white" }, "⬇️ HD पोस्टर डाउनलोड करें (PNG)")
+                        ),
+                        e("div", { className: "text-center" },
+                            e("canvas", { id: "samtechPosterCanvas", width: 600, height: 650, style: { maxWidth: "100%", borderRadius: "12px", border: "2px solid #facc15" } })
+                        )
+                    )
+                ),
+
+                         tab === "partner" && e("div", { className: "glass rounded-3xl p-8 border border-indigo-500/30" },
+             !partnerAuth ? e("div", { className: "max-w-sm mx-auto text-center space-y-4" },
+                 e("div", { className: "text-4xl" }, "🤝"),
+                 e("h3", { className: "text-xl font-bold text-white" }, "Co-Founder & Partner Portal (Amit)"),
+                 e("p", { className: "text-xs text-slate-400" }, "अपने दैनिक सेल्स टास्क और क्लाइंट फॉलो-अप देखने के लिए पिन डालें"),
+                 e("input", { type: "password", placeholder: "Partner PIN (Amit@2026)", value: partnerPin, onChange: ev => setPartnerPin(ev.target.value), className: "w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-center text-white" }),
+                 e("button", { onClick: () => { if (partnerPin === "Amit@2026" || partnerPin === "Admin@123") { setPartnerAuth(true); loadTasks(); } else { alert("❌ गलत Partner PIN!"); } }, className: "w-full py-3 rounded-xl bg-indigo-600 text-white font-extrabold" }, "पार्टनर डैशबोर्ड खोलें")
+             ) : e("div", { className: "space-y-8" },
+                 // 1. साझेदारी और कार्य-प्रणाली गाइड (अमित जी के समझने के लिए)
+                 e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-indigo-500/40" },
+                     e("h3", { className: "text-xl font-extrabold text-amber-400 mb-3" }, "📌 SamTech Digital — साझेदारी एवं कार्य-प्रणाली (50% - 50% मॉडल)"),
+                     e("div", { className: "grid md:grid-cols-2 gap-4 text-sm text-slate-300" },
+                         e("div", null,
+                             e("strong", { className: "text-blue-400 block mb-1" }, "1. अमित जी की भूमिका (Sales & Client Field):"),
+                             e("p", null, "• बाज़ार में नेताओं, स्कूलों, डॉक्टरों व व्यापारियों से मिलना और ऑर्डर लाना।"),
+                             e("p", null, "• हर ऑर्डर पर 50% एडवांस (और SMS/Voice रिचार्ज का 100% एडवांस) जमा कराना।")
+                         ),
+                         e("div", null,
+                             e("strong", { className: "text-emerald-400 block mb-1" }, "2. सुधीर जी की भूमिका (Tech & Execution):"),
+                             e("p", null, "• वेबसाइट, पोस्टर स्टूडियो, Bulk Voice/SMS कैंपेन और सॉफ्टवेयर सेटअप करना।"),
+                             e("p", null, "• मुनाफ़े का बँटवारा: सभी तकनीकी खर्च निकालने के बाद शुद्ध मुनाफ़ा 50% - 50%।")
+                         )
+                     )
+                 ),
+
+                 // 2. सुधीर जी (Admin) द्वारा नया टास्क जोड़ने का बॉक्स (केवल Admin लॉगिन होने पर दिखेगा)
+                 isAdmin && e("form", { onSubmit: createPartnerTask, className: "p-5 rounded-2xl bg-slate-900 border border-amber-500/40 flex flex-wrap gap-3" },
+                     e("input", { type: "text", required: true, placeholder: "अमित जी के लिए नया टास्क लिखें (जैसे: जहूराबाद प्रत्याशी से मिलना)", value: newTask.task_title, onChange: ev => setNewTask({ ...newTask, task_title: ev.target.value }), style: { flex: "2", minWidth: "220px" } }),
+                     e("input", { type: "text", placeholder: "क्लाइंट का नाम / मोबाइल / नोट", value: newTask.client_info, onChange: ev => setNewTask({ ...newTask, client_info: ev.target.value }), style: { flex: "1", minWidth: "180px" } }),
+                     e("button", { type: "submit", className: "px-5 py-3 rounded-xl bg-amber-500 text-slate-950 font-extrabold" }, "➕ टास्क दें")
+                 ),
+
+                 // 3. लाइव टास्क लिस्ट (अमित जी यहाँ से Done मार्क करेंगे)
+                 e("div", null,
+                     e("div", { className: "flex justify-between items-center mb-4" },
+                         e("h4", { className: "text-lg font-bold text-white" }, "📋 आज के निर्धारित कार्य (Assigned Tasks)"),
+                         e("button", { onClick: loadTasks, className: "px-3 py-1 bg-slate-800 rounded-lg text-xs text-slate-300" }, "🔄 रिफ्रेश")
+                     ),
+                     tasks.length === 0 ? e("p", { className: "text-sm text-slate-400" }, "अभी कोई नया टास्क पेंडिंग नहीं है।") :
+                     e("div", { className: "space-y-3" },
+                         tasks.map(t => e("div", { key: t.id, className: "p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap justify-between items-center gap-3" },
+                             e("div", null,
+                                 e("p", { className: "font-bold text-white" }, t.task_title),
+                                 e("p", { className: "text-xs text-slate-400" }, (t.client_info ? t.client_info + " • " : "") + t.created_at)
+                             ),
+                             t.status === "Completed"
+                                 ? e("span", { className: "px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold" }, "✔ पूरा हुआ (Completed)")
+                                 : e("button", { onClick: () => markTaskDone(t.id), className: "px-4 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-extrabold" }, "✅ पूरा मार्क करें (Mark Done)")
+                         ))
+                     )
+                 )
+             )
+         ),
+
+
+
 
             tab === "admin" && e("div", { className: "glass rounded-3xl p-8" },
                 !isAdmin ? e("div", { className: "max-w-sm mx-auto text-center space-y-4" },

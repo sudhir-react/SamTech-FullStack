@@ -74,6 +74,27 @@ button:hover, a:hover { opacity: 0.9; transform: translateY(-1px); }
 .bg-emerald-500 { background: #10b981; color: #030712; }
 .bg-slate-800 { background: #1e293b; color: #fff; }
 .bg-red-600 { background: #dc2626; color: #fff; }
+/* Navbar Tabs Crystal Clear Dark Contrast */
+nav button {
+    background: #1e293b;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+nav button:hover {
+    background: #334155;
+    border-color: #facc15;
+}
+
+nav button.bg-blue-600 { background: #2563eb !important; color: #ffffff !important; border-color: #60a5fa; }
+nav button.bg-orange-600 { background: #ea580c !important; color: #ffffff !important; border-color: #fdba74; }
+nav button.bg-indigo-600 { background: #4f46e5 !important; color: #ffffff !important; border-color: #a5b4fc; }
+nav button.bg-amber-500 { background: #facc15 !important; color: #030712 !important; border-color: #fef08a; }
+nav button.bg-emerald-500 { background: #10b981 !important; color: #030712 !important; border-color: #6ee7b7; }
+
 
 input, select {
     width: 100%; background: #030612; border: 1px solid #334155;
