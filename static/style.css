@@ -260,3 +260,9 @@ html, body {
         height: 118px !important;
     }
 }
+
+.bg-rose-600 {
+    background: #e11d48 !important;
+    color: #ffffff !important;
+}
+

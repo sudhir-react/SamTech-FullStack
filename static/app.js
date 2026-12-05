@@ -73,7 +73,11 @@ function App() {
         if (!podForm.title || !podForm.guest_name || !podForm.media_url) return;
         const res = await fetch("/api/podcasts", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+            "Content-Type": "application/json",
+            "X-Auth-Token": partnerPin || token
+        },
+
             body: JSON.stringify(podForm)
         });
         if (res.ok) {
@@ -95,7 +99,11 @@ function App() {
         if (!teacherForm.name || !teacherForm.subject) return;
         const res = await fetch("/api/teachers", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+            "Content-Type": "application/json",
+            "X-Auth-Token": partnerPin || token
+        },
+
             body: JSON.stringify(teacherForm)
         });
         if (res.ok) {
