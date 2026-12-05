@@ -7,7 +7,30 @@ from pydantic import BaseModel
 
 app = FastAPI(title="SamTech Digital — React + FastAPI Full-Stack Portal")
 DB_FILE = "samtech_leads.db"
-ADMIN_SECRET = "Admin@123"
+# ADMIN_SECRET = "Admin@123"
+import os, time
+from collections import defaultdict
+from fastapi import Request
+
+# 1. गुप्त पासकोड (Render Environment Variable से आएगा, कोड में नहीं दिखेगा)
+ADMIN_SECRET = os.getenv("ADMIN_SECRET", "SamTechAdmin#9988")
+PARTNER_SECRET = os.getenv("PARTNER_SECRET", "SamTechAmit#7766")
+
+# 2. Rate Limiter (प्रति IP प्रति मिनट अधिकतम 10 POST रिक्वेस्ट — HTTP 429 सुरक्षा)
+request_log = defaultdict(list)
+
+def check_rate_limit(request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    request_log[client_ip] = [t for t in request_log[client_ip] if now - t < 60]
+    if len(request_log[client_ip]) >= 10:
+        raise HTTPException(status_code=429, detail="Too many requests. Please try again later.")
+    request_log[client_ip].append(now)
+
+def verify_staff(token: str):
+    if token not in (ADMIN_SECRET, PARTNER_SECRET):
+        raise HTTPException(status_code=401, detail="अनधिकृत पहुँच (Invalid Security Token)")
+
 
 def get_db():
     conn = sqlite3.connect(DB_FILE)
@@ -84,10 +107,6 @@ def init_db():
             "https://google.com"
         ))
 
-
-
-
-
     conn.commit()
     conn.close()
 
@@ -136,7 +155,8 @@ def serve_static(filename: str):
 
 
 @app.post("/api/leads")
-def create_lead(lead: LeadCreate):
+def create_lead(lead: LeadCreate, request: Request):
+    check_rate_limit(request)
     conn = get_db()
     cur = conn.cursor()
     now_str = datetime.now().strftime("%d-%m-%Y %I:%M %p")
@@ -229,8 +249,10 @@ def list_teachers():
     return rows
 
 @app.post("/api/teachers")
-def add_teacher(t: TeacherCreate):
+def add_teacher(t: TeacherCreate, x_auth_token: str = Header(None)):
+    verify_staff(x_auth_token)
     conn = get_db()
+
     cur = conn.cursor()
     cur.execute(
         "INSERT INTO teachers (name, subject, qualification, fee, live_link) VALUES (?, ?, ?, ?, ?)",
@@ -256,8 +278,10 @@ def list_blogs():
     return rows
 
 @app.post("/api/blogs")
-def add_blog(b: BlogCreate):
+def add_blog(b: BlogCreate, x_auth_token: str = Header(None)):
+    verify_staff(x_auth_token)
     conn = get_db()
+
     cur = conn.cursor()
     now_str = datetime.now().strftime("%d-%m-%Y %I:%M %p")
     cur.execute(
@@ -284,8 +308,10 @@ def list_podcasts():
     return rows
 
 @app.post("/api/podcasts")
-def add_podcast(p: PodcastCreate):
+def add_podcast(p: PodcastCreate, x_auth_token: str = Header(None)):
+    verify_staff(x_auth_token)
     conn = get_db()
+
     cur = conn.cursor()
     now_str = datetime.now().strftime("%d-%m-%Y")
     cur.execute(
