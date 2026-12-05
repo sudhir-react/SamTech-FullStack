@@ -40,6 +40,18 @@ def init_db():
             status TEXT DEFAULT 'Pending'
         )
     """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS teachers (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            subject TEXT NOT NULL,
+            qualification TEXT,
+            fee TEXT,
+            live_link TEXT,
+            status TEXT DEFAULT 'Active'
+        )
+    """)
+
 
     conn.commit()
     conn.close()
@@ -164,6 +176,34 @@ def complete_task(task_id: int):
     conn.commit()
     conn.close()
     return {"status": "Completed"}
+
+class TeacherCreate(BaseModel):
+    name: str
+    subject: str
+    qualification: str = ""
+    fee: str = "₹500 / माह"
+    live_link: str = ""
+
+@app.get("/api/teachers")
+def list_teachers():
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM teachers ORDER BY id DESC")
+    rows = [dict(r) for r in cur.fetchall()]
+    conn.close()
+    return rows
+
+@app.post("/api/teachers")
+def add_teacher(t: TeacherCreate):
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute(
+        "INSERT INTO teachers (name, subject, qualification, fee, live_link) VALUES (?, ?, ?, ?, ?)",
+        (t.name.strip(), t.subject.strip(), t.qualification.strip(), t.fee.strip(), t.live_link.strip())
+    )
+    conn.commit()
+    conn.close()
+    return {"message": "शिक्षक प्रोफाइल सफलतापूर्वक जुड़ गई!"}
 
 from fastapi import Request
 from fastapi.responses import PlainTextResponse

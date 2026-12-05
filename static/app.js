@@ -20,6 +20,32 @@ function App() {
     const [partnerPin, setPartnerPin] = useState("");
     const [demoType, setDemoType] = useState("election");
 
+        const [teachers, setTeachers] = useState([]);
+    const [teacherForm, setTeacherForm] = useState({
+        name: "", subject: "", qualification: "", fee: "₹500 / माह", live_link: ""
+    });
+
+    async function loadTeachers() {
+        const res = await fetch("/api/teachers");
+        if (res.ok) setTeachers(await res.json());
+    }
+
+    async function registerTeacher(ev) {
+        ev.preventDefault();
+        if (!teacherForm.name || !teacherForm.subject) return;
+        const res = await fetch("/api/teachers", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(teacherForm)
+        });
+        if (res.ok) {
+            setTeacherForm({ name: "", subject: "", qualification: "", fee: "₹500 / माह", live_link: "" });
+            loadTeachers();
+            alert("✅ शिक्षक प्रोफाइल पोर्टल पर लाइव हो गई है!");
+        }
+    }
+
+
 
     async function loadTasks() {
         const res = await fetch("/api/tasks");
@@ -365,6 +391,11 @@ function App() {
                     onClick: () => setTab("demo"),
                     className: "px-3 py-1.5 rounded-lg " + (tab === "demo" ? "bg-purple-600 text-white" : "text-purple-300")
                     }, "🎯 Live Demo"),
+                    e("button", {
+                    onClick: () => { setTab("academy"); loadTeachers(); },
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "academy" ? "bg-teal-600 text-white" : "text-teal-300")
+                    }, "🎓 Online Academy"),
+
 
 
                 )
@@ -705,7 +736,53 @@ function App() {
                     )
                 )
             )
+            )
+
+                        ,
+            tab === "academy" && e("div", { className: "glass rounded-3xl p-8 border border-teal-500/30 space-y-8" },
+                e("div", { className: "text-center" },
+                    e("h3", { className: "text-2xl font-extrabold text-white mb-2" }, "🎓 SamTech Digital Academy — ऑनलाइन शिक्षक एवं लाइव क्लास"),
+                    e("p", { className: "text-sm text-slate-400" }, "अनुभवी शिक्षकों से लाइव ऑनलाइन पढ़ें या शिक्षक के रूप में अपना प्रोफाइल जोड़ें")
+                ),
+
+                // शिक्षक जुड़ने का फॉर्म
+                e("form", { onSubmit: registerTeacher, className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-700 grid md:grid-cols-3 gap-3" },
+                    e("input", { type: "text", required: true, placeholder: "शिक्षक का नाम (जैसे: सुधीर सर)", value: teacherForm.name, onChange: ev => setTeacherForm({ ...teacherForm, name: ev.target.value }) }),
+                    e("input", { type: "text", required: true, placeholder: "विषय (जैसे: Python / Maths / Physics)", value: teacherForm.subject, onChange: ev => setTeacherForm({ ...teacherForm, subject: ev.target.value }) }),
+                    e("input", { type: "text", placeholder: "योग्यता (जैसे: B.Tech / M.Sc)", value: teacherForm.qualification, onChange: ev => setTeacherForm({ ...teacherForm, qualification: ev.target.value }) }),
+                    e("input", { type: "text", placeholder: "मासिक फीस (जैसे: ₹500 / माह)", value: teacherForm.fee, onChange: ev => setTeacherForm({ ...teacherForm, fee: ev.target.value }) }),
+                    e("input", { type: "text", placeholder: "Google Meet / Zoom लाइव क्लास लिंक (वैकल्पिक)", value: teacherForm.live_link, onChange: ev => setTeacherForm({ ...teacherForm, live_link: ev.target.value }) }),
+                    e("button", { type: "submit", className: "py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold" }, "➕ शिक्षक जोड़ें")
+                ),
+
+                // शिक्षकों की लाइव लिस्ट
+                e("div", { className: "grid md:grid-cols-3 gap-5" },
+                    teachers.length === 0
+                        ? e("p", { className: "text-sm text-slate-400" }, "अभी पहला शिक्षक प्रोफाइल ऊपर दिए फॉर्म से जोड़ें।")
+                        : teachers.map(t => e("div", { key: t.id, className: "p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3" },
+                            e("div", { className: "flex justify-between items-start" },
+                                e("div", null,
+                                    e("h4", { className: "text-lg font-bold text-amber-400" }, t.name),
+                                    e("p", { className: "text-xs text-slate-400" }, t.qualification || "Verified Educator")
+                                ),
+                                e("span", { className: "px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold" }, t.fee)
+                            ),
+                            e("p", { className: "text-sm text-white font-semibold" }, "📚 विषय: " + t.subject),
+                            e("div", { className: "flex gap-2 pt-2" },
+                                e("button", {
+                                    onClick: () => { setForm({ ...form, service: "Online Class: " + t.subject + " (" + t.name + ")" }); setTab("contact"); },
+                                    className: "flex-1 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold"
+                                }, "📝 डेमो क्लास बुक करें"),
+                                t.live_link && e("a", {
+                                    href: t.live_link,
+                                    target: "_blank",
+                                    className: "px-3 py-2 rounded-lg bg-orange-600 text-white text-xs font-bold"
+                                }, "🎥 Join Live")
+                            )
+                        ))
+                )
             ),
+
 
 
         e("footer", { className: "text-center py-6 border-t border-slate-900 text-xs text-slate-500" }, "© 2026 SamTech Digital | React 18 & Python FastAPI | Founders: Sudhir & Amit"),
