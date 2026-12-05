@@ -106,7 +106,7 @@ def init_db():
             "₹999/ घंटे (Live + Project)",
             "https://google.com"
         ))
-        cur.execute("SELECT COUNT(*) FROM blogs")
+    cur.execute("SELECT COUNT(*) FROM blogs")
     if cur.fetchone()[0] == 0:
         cur.execute("""
             INSERT INTO blogs (created_at, author, title, category, content)
