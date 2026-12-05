@@ -61,6 +61,17 @@ def init_db():
             content TEXT NOT NULL
         )
     """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS podcasts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT,
+            title TEXT NOT NULL,
+            guest_name TEXT NOT NULL,
+            media_url TEXT NOT NULL,
+            summary TEXT
+        )
+    """)
+
 
 
 
@@ -243,6 +254,35 @@ def add_blog(b: BlogCreate):
     conn.commit()
     conn.close()
     return {"message": "नया ब्लॉग लेख लाइव पब्लिश हो गया है!"}
+
+class PodcastCreate(BaseModel):
+    title: str
+    guest_name: str
+    media_url: str
+    summary: str = ""
+
+@app.get("/api/podcasts")
+def list_podcasts():
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM podcasts ORDER BY id DESC")
+    rows = [dict(r) for r in cur.fetchall()]
+    conn.close()
+    return rows
+
+@app.post("/api/podcasts")
+def add_podcast(p: PodcastCreate):
+    conn = get_db()
+    cur = conn.cursor()
+    now_str = datetime.now().strftime("%d-%m-%Y")
+    cur.execute(
+        "INSERT INTO podcasts (created_at, title, guest_name, media_url, summary) VALUES (?, ?, ?, ?, ?)",
+        (now_str, p.title.strip(), p.guest_name.strip(), p.media_url.strip(), p.summary.strip())
+    )
+    conn.commit()
+    conn.close()
+    return {"message": "नया पॉडकास्ट एपिसोड लाइव हो गया है!"}
+
 
 
 from fastapi import Request

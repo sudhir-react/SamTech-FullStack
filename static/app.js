@@ -25,7 +25,7 @@ function App() {
         name: "", subject: "", qualification: "", fee: "₹500 / माह", live_link: ""
     });
 
-        const [blogs, setBlogs] = useState([]);
+    const [blogs, setBlogs] = useState([]);
     const [blogForm, setBlogForm] = useState({
         author: "अमित (Co-Founder)",
         title: "",
@@ -52,6 +52,30 @@ function App() {
             alert("✅ आपका ब्लॉग पोस्ट वेबसाइट पर लाइव हो गया है!");
         }
     }
+
+        const [podcasts, setPodcasts] = useState([]);
+    const [podForm, setPodForm] = useState({ title: "", guest_name: "", media_url: "", summary: "" });
+
+    async function loadPodcasts() {
+        const res = await fetch("/api/podcasts");
+        if (res.ok) setPodcasts(await res.json());
+    }
+
+    async function publishPodcast(ev) {
+        ev.preventDefault();
+        if (!podForm.title || !podForm.guest_name || !podForm.media_url) return;
+        const res = await fetch("/api/podcasts", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(podForm)
+        });
+        if (res.ok) {
+            setPodForm({ title: "", guest_name: "", media_url: "", summary: "" });
+            loadPodcasts();
+            alert("🎙️ नया पॉडकास्ट एपिसोड लाइव हो गया है!");
+        }
+    }
+
 
 
     async function loadTeachers() {
@@ -429,6 +453,12 @@ function App() {
                     onClick: () => { setTab("blog"); loadBlogs(); },
                     className: "px-3 py-1.5 rounded-lg " + (tab === "blog" ? "bg-pink-600 text-white" : "text-pink-300")
                     }, "📰 ब्लॉग"),
+
+                    e("button", {
+                    onClick: () => { setTab("podcast"); loadPodcasts(); },
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "podcast" ? "bg-rose-600 text-white" : "text-rose-300")
+                    }, "🎙️ पॉडकास्ट"),
+
 
 
 
@@ -825,7 +855,7 @@ function App() {
                     e("p", { className: "text-sm text-slate-400" }, "डिजिटल प्रचार रणनीति, चुनावी तकनीक और बिज़नेस ग्रोथ से जुड़े हमारे विशेष लेख")
                 ),
 
-                // अमित जी (Partner) या Admin के लिए नया ब्लॉग लिखने का फॉर्म
+            // अमित जी (Partner) या Admin के लिए नया ब्लॉग लिखने का फॉर्म
                 (partnerAuth || isAdmin) ? e("form", { onSubmit: publishBlog, className: "p-6 rounded-2xl bg-slate-900/90 border border-pink-500/40 space-y-3" },
                     e("h4", { className: "text-base font-bold text-amber-400" }, "✍️ नया ब्लॉग लेख पब्लिश करें"),
                     e("div", { className: "grid md:grid-cols-2 gap-3" },
@@ -863,6 +893,39 @@ function App() {
                         ))
                 )
             ),
+
+            
+            tab === "podcast" && e("div", { className: "glass rounded-3xl p-8 border border-rose-500/30 space-y-8" },
+                e("div", { className: "text-center space-y-2" },
+                    e("h3", { className: "text-2xl font-extrabold text-white" }, "🎙️ SamTech Talk & Podcast Studio"),
+                    e("p", { className: "text-sm text-slate-400" }, "व्यापारियों, डॉक्टरों, शिक्षकों और जनप्रतिनिधियों के साथ विशेष संवाद"),
+                    e("button", {
+                        onClick: () => { setForm({ ...form, service: "Podcast Interview & Video Shoot" }); setTab("contact"); },
+                        className: "px-5 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs"
+                    }, "🎤 अपना पॉडकास्ट इंटरव्यू बुक करें")
+                ),
+
+                (partnerAuth || isAdmin) && e("form", { onSubmit: publishPodcast, className: "p-6 rounded-2xl bg-slate-900/90 border border-rose-500/40 grid md:grid-cols-2 gap-3" },
+                    e("input", { type: "text", required: true, placeholder: "एपिसोड का शीर्षक (जैसे: चुनाव में डिजिटल मीडिया की भूमिका)", value: podForm.title, onChange: ev => setPodForm({ ...podForm, title: ev.target.value }) }),
+                    e("input", { type: "text", required: true, placeholder: "अतिथि का नाम व पद (Guest Name)", value: podForm.guest_name, onChange: ev => setPodForm({ ...podForm, guest_name: ev.target.value }) }),
+                    e("input", { type: "text", required: true, placeholder: "YouTube वीडियो या MP3 ऑडियो लिंक", value: podForm.media_url, onChange: ev => setPodForm({ ...podForm, media_url: ev.target.value }) }),
+                    e("input", { type: "text", placeholder: "संक्षिप्त विवरण (1-2 लाइन)", value: podForm.summary, onChange: ev => setPodForm({ ...podForm, summary: ev.target.value }) }),
+                    e("button", { type: "submit", className: "md:col-span-2 py-3 rounded-xl bg-rose-600 text-white font-extrabold" }, "🎙️ पॉडकास्ट एपिसोड पब्लिश करें")
+                ),
+
+                e("div", { className: "grid md:grid-cols-2 gap-6" },
+                    podcasts.length === 0
+                        ? e("p", { className: "text-sm text-slate-400" }, "पहला पॉडकास्ट एपिसोड जल्द ही यहाँ प्रसारित होगा।")
+                        : podcasts.map(p => e("div", { key: p.id, className: "p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3" },
+                            e("span", { className: "text-xs text-rose-400 font-bold" }, "🎙️ EPISODE • " + p.created_at),
+                            e("h4", { className: "text-lg font-bold text-white" }, p.title),
+                            e("p", { className: "text-xs text-amber-400 font-bold" }, "अतिथि: " + p.guest_name),
+                            p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary),
+                            e("a", { href: p.media_url, target: "_blank", className: "inline-block px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold" }, "▶️ एपिसोड देखें / सुनें")
+                        ))
+                )
+            ),
+
 
 
 
