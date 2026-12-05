@@ -133,6 +133,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 def serve_spa():
     with open(os.path.join(BASE_DIR, "static", "index.html"), "r", encoding="utf-8") as f:
         return f.read()
+from fastapi.responses import PlainTextResponse
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
 def robots_txt():
