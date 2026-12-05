@@ -106,6 +106,32 @@ def init_db():
             "₹999/ घंटे (Live + Project)",
             "https://google.com"
         ))
+        cur.execute("SELECT COUNT(*) FROM blogs")
+    if cur.fetchone()[0] == 0:
+        cur.execute("""
+            INSERT INTO blogs (created_at, author, title, category, content)
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            "05-12-2026",
+            "सुधीर कुमार मिश्रा (Founder & Tech Architect)",
+            "AI और Python Automation से छोटे और मध्यम व्यापार कैसे अपना काम 10 गुना तेज़ कर सकते हैं?",
+            "Software & AI Tech",
+            "आज के समय में Artificial Intelligence (AI) और आधुनिक सॉफ्टवेयर (Python, FastAPI और AI Agents) के साथ कोई भी स्थानीय व्यापार, स्कूल या क्लीनिक अपने काम को 10 गुना तेज़ बना सकता है।\n\n1. स्मार्ट कस्टमर सपोर्ट और ऑटोमेटेड लीड मैनेजमेंट\n2. कागज़ी रजिस्टर से क्लाउड ऑटोमेशन (SmartHRMS और बिलिंग)\n3. AI टूल्स और डेटा एनालिटिक्स से सही निर्णय\n\nसंपर्क करें: +91 7619953316"
+        ))
+
+    cur.execute("SELECT COUNT(*) FROM podcasts")
+    if cur.fetchone()[0] == 0:
+        cur.execute("""
+            INSERT INTO podcasts (created_at, title, guest_name, media_url, summary)
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            "05-12-2026",
+            "AI और ऑटोमेशन से अपने मौजूदा व्यापार को कई गुना कैसे बढ़ाएं?",
+            "सौजन्य: Raj Shamani (Figuring Out — Hindi Business & AI Podcast)",
+            "https://youtube.com",
+            "इस हिंदी संवाद में बताया गया है कि कैसे AI टूल्स और डिजिटल सिस्टम छोटे व मध्यम व्यापारों की मार्केटिंग और काम को ऑटोमेट करते हैं।"
+        ))
+
 
     conn.commit()
     conn.close()
