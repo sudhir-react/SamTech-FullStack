@@ -672,8 +672,9 @@ function App() {
                  e("div", { className: "text-4xl" }, "🤝"),
                  e("h3", { className: "text-xl font-bold text-white" }, "Co-Founder & Partner Portal (Amit)"),
                  e("p", { className: "text-xs text-slate-400" }, "अपने दैनिक सेल्स टास्क और क्लाइंट फॉलो-अप देखने के लिए पिन डालें"),
-                 e("input", { type: "password", placeholder: "Partner PIN (Amit@2026)", value: partnerPin, onChange: ev => setPartnerPin(ev.target.value), className: "w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-center text-white" }),
-                 e("button", { onClick: () => { if (partnerPin === "Amit@2026" || partnerPin === "Admin@123") { setPartnerAuth(true); loadTasks(); } else { alert("❌ गलत Partner PIN!"); } }, className: "w-full py-3 rounded-xl bg-indigo-600 text-white font-extrabold" }, "पार्टनर डैशबोर्ड खोलें")
+                e("input", { type: "password", placeholder: "अपना गुप्त Partner PIN दर्ज करें", value: partnerPin, onChange: ev => setPartnerPin(ev.target.value), className: "w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-center text-white" }),
+                e("button", { onClick: () => { if (partnerPin.trim().length > 0) { setPartnerAuth(true); loadTasks(); } else { alert("❌ कृपया अपना Partner PIN दर्ज करें!"); } }, className: "w-full py-3 rounded-xl bg-indigo-600 text-white font-extrabold" }, "पार्टनर डैशबोर्ड खोलें")
+
              ) : e("div", { className: "space-y-8" },
                  // 1. साझेदारी और कार्य-प्रणाली गाइड (अमित जी के समझने के लिए)
                  e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-indigo-500/40" },
