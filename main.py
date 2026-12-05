@@ -367,6 +367,17 @@ def add_podcast(p: PodcastCreate, x_auth_token: str = Header(None)):
     conn.close()
     return {"message": "नया पॉडकास्ट एपिसोड लाइव हो गया है!"}
 
+@app.delete("/api/podcasts/{podcast_id}")
+def delete_podcast(podcast_id: int, x_auth_token: str = Header(None)):
+    verify_staff(x_auth_token)
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("DELETE FROM podcasts WHERE id = ?", (podcast_id,))
+    conn.commit()
+    conn.close()
+    return {"message": "पॉडकास्ट एपिसोड हटा दिया गया है!"}
+
+
 
 
 from fastapi import Request

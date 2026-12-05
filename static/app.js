@@ -67,17 +67,15 @@ function App() {
         const res = await fetch("/api/podcasts");
         if (res.ok) setPodcasts(await res.json());
     }
-
     async function publishPodcast(ev) {
         ev.preventDefault();
         if (!podForm.title || !podForm.guest_name || !podForm.media_url) return;
         const res = await fetch("/api/podcasts", {
             method: "POST",
             headers: {
-            "Content-Type": "application/json",
-            "X-Auth-Token": partnerPin || token
-        },
-
+                "Content-Type": "application/json",
+                "X-Auth-Token": partnerPin || token
+            },
             body: JSON.stringify(podForm)
         });
         if (res.ok) {
@@ -87,7 +85,18 @@ function App() {
         }
     }
 
-
+    async function removePodcast(id) {
+        if (!confirm("क्या आप वाकई इस पॉडकास्ट को हटाना चाहते हैं?")) return;
+        const res = await fetch("/api/podcasts/" + id, {
+            method: "DELETE",
+            headers: { "X-Auth-Token": partnerPin || token }
+        });
+        if (res.ok) {
+            loadPodcasts();
+        } else {
+            alert("❌ हटाने के लिए कृपया Admin/Partner PIN से लॉगिन करें!");
+        }
+    }
 
     async function loadTeachers() {
         const res = await fetch("/api/teachers");
@@ -112,8 +121,6 @@ function App() {
             alert("✅ शिक्षक प्रोफाइल पोर्टल पर लाइव हो गई है!");
         }
     }
-
-
 
     async function loadTasks() {
         const res = await fetch("/api/tasks");
@@ -473,10 +480,6 @@ function App() {
                     onClick: () => { setTab("podcast"); loadPodcasts(); },
                     className: "px-3 py-1.5 rounded-lg " + (tab === "podcast" ? "bg-rose-600 text-white" : "text-rose-300")
                     }, "🎙️ पॉडकास्ट"),
-
-
-
-
 
                 )
             )
@@ -1050,15 +1053,18 @@ function App() {
                                     allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
                                     allowFullScreen: true
                                 }) : e("audio", { controls: true, src: p.media_url, style: { width: "100%" } }),
-                                p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary)
+                                p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary),
+                                p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary),
+                                (partnerAuth || isAdmin) && e("button", {
+                                    onClick: () => removePodcast(p.id),
+                                    className: "px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold"
+                                }, "🗑️ हटाएं (Delete)")
+
                             );
                         })
 
                 )
             ),
-
-
-
 
 
         e("footer", { className: "text-center py-6 border-t border-slate-900 text-xs text-slate-500" }, "© 2026 SamTech Digital | React 18 & Python FastAPI | Founders: Sam & John"),
