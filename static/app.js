@@ -18,6 +18,8 @@ function App() {
     const [newTask, setNewTask] = useState({ task_title: "", client_info: "" });
     const [partnerAuth, setPartnerAuth] = useState(false);
     const [partnerPin, setPartnerPin] = useState("");
+    const [demoType, setDemoType] = useState("election");
+
 
     async function loadTasks() {
         const res = await fetch("/api/tasks");
@@ -359,6 +361,11 @@ function App() {
                     onClick: () => { setTab("poster"); setTimeout(() => drawPromoCanvas(), 50); },
                     className: "px-3 py-1.5 rounded-lg " + (tab === "poster" ? "bg-emerald-500 text-slate-950" : "text-emerald-400")
                     }, "🎨 मुफ़्त पोस्टर"),
+                    e("button", {
+                    onClick: () => setTab("demo"),
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "demo" ? "bg-purple-600 text-white" : "text-purple-300")
+                    }, "🎯 Live Demo"),
+
 
                 )
             )
@@ -503,6 +510,59 @@ function App() {
                                     e("input", { type: "file", accept: "image/*", onChange: ev => handleDualPhoto(ev, "senderPhoto") })
                                 )
                             ),
+                                        tab === "demo" && e("div", { className: "glass rounded-3xl p-8 border border-purple-500/40 space-y-6" },
+                e("div", { className: "text-center" },
+                    e("h3", { className: "text-2xl font-extrabold text-white mb-2" }, "🎯 लाइव क्लाइंट डेमो हब (Live Sales Showcase)"),
+                    e("p", { className: "text-sm text-slate-400" }, "क्लाइंट की श्रेणी चुनें और तुरंत उनके व्यापार या चुनाव का लाइव सिस्टम दिखाएं")
+                ),
+
+                // 4 Client Category Buttons
+                e("div", { className: "flex flex-wrap justify-center gap-3" },
+                    e("button", { onClick: () => setDemoType("election"), className: "px-4 py-2 rounded-xl font-bold text-sm " + (demoType === "election" ? "bg-orange-600 text-white" : "bg-slate-800 text-slate-300") }, "🗳️ 1. नेता / चुनाव प्रत्याशी"),
+                    e("button", { onClick: () => setDemoType("hrms"), className: "px-4 py-2 rounded-xl font-bold text-sm " + (demoType === "hrms" ? "bg-blue-600 text-white" : "bg-slate-800 text-slate-300") }, "🏢 2. स्कूल / ऑफिस (HRMS)"),
+                    e("button", { onClick: () => setDemoType("clinic"), className: "px-4 py-2 rounded-xl font-bold text-sm " + (demoType === "clinic" ? "bg-emerald-600 text-slate-950" : "bg-slate-800 text-slate-300") }, "🏥 3. डॉक्टर / क्लीनिक / लैब"),
+                    e("button", { onClick: () => setDemoType("business"), className: "px-4 py-2 rounded-xl font-bold text-sm " + (demoType === "business" ? "bg-amber-500 text-slate-950" : "bg-slate-800 text-slate-300") }, "🛍️ 4. व्यापारी / शोरूम")
+                ),
+
+                // Demo Preview Panel
+                e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-700" },
+                    demoType === "election" && e("div", { className: "space-y-4" },
+                        e("h4", { className: "text-xl font-bold text-orange-400" }, "🗳️ चुनावी डिजिटल वॉर-रूम डेमो (विधानसभा एवं पंचायत)"),
+                        e("p", { className: "text-sm text-slate-300" }, "• मतदाता का नाम या EPIC नंबर डालते ही १ सेकंड में बूथ नंबर, भाग संख्या और रंगीन मतदान पर्ची (WhatsApp शेयर के साथ)।"),
+                        e("p", { className: "text-sm text-slate-300" }, "• एक साथ 50,000+ मतदाताओं को प्रत्याशी की आवाज़ में Voice Call (OBD) और Official SMS डिलीवरी रिपोर्ट।"),
+                        e("div", { className: "flex flex-wrap gap-3 pt-2" },
+                            e("button", { onClick: () => { setTab("poster"); setTimeout(() => drawPromoCanvas(), 50); }, className: "px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm" }, "🎨 लाइव चुनावी पोस्टर बनाकर दिखाएं"),
+                            e("button", { onClick: () => { setForm({ ...form, service: "Bulk Voice Call, SMS & Election Tech" }); setTab("contact"); }, className: "px-5 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-sm" }, "📲 इस पैकेज का कोटेशन दें")
+                        )
+                    ),
+
+                    demoType === "hrms" && e("div", { className: "space-y-4" },
+                        e("h4", { className: "text-xl font-bold text-blue-400" }, "🏢 SmartHRMS Cloud — स्कूल, कोचिंग और ऑफिस स्टाफ प्रबंधन"),
+                        e("p", { className: "text-sm text-slate-300" }, "• रजिस्टर और Excel की झंझट खत्म: हर कर्मचारी की मोबाइल/वेब से १-क्लिक Punch-In / Punch-Out हाज़िरी।"),
+                        e("p", { className: "text-sm text-slate-300" }, "• महीने के अंत में उपस्थित दिनों के आधार पर ऑटोमेटिक सैलरी कैलकुलेशन और १-क्लिक प्रिंटेबल Salary Slip (PNG/PDF)।"),
+                        e("button", { onClick: () => { setForm({ ...form, service: "React + Python Full-Stack Software" }); setTab("contact"); }, className: "px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm" }, "💼 SmartHRMS डेमो बुक करें")
+                    ),
+
+                    demoType === "clinic" && e("div", { className: "space-y-4" },
+                        e("h4", { className: "text-xl font-bold text-emerald-400" }, "🏥 क्लीनिक, हॉस्पिटल एवं पैथोलॉजी लैब मैनेजमेंट"),
+                        e("p", { className: "text-sm text-slate-300" }, "• तेज़ OPD रजिस्ट्रेशन, ऑटोमेटिक टोकन नंबर, डिजिटल दवा की पर्ची (Prescription) और लैब टेस्ट बिलिंग।"),
+                        e("p", { className: "text-sm text-slate-300" }, "• दैनिक कलेक्शन रिपोर्ट, बकाया पेमेंट ट्रैकिंग और दवा स्टॉक अलर्ट — बिना इंटरनेट के भी लोकल सर्वर पर चलने की क्षमता।"),
+                        e("button", { onClick: () => { setForm({ ...form, service: "React + Python Full-Stack Software" }); setTab("contact"); }, className: "px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm" }, "🏥 क्लीनिक सॉफ्टवेयर बुक करें")
+                    ),
+
+                    demoType === "business" && e("div", { className: "space-y-4" },
+                        e("h4", { className: "text-xl font-bold text-amber-400" }, "🛍️ व्यापारी, शोरूम एवं स्थानीय ब्रांड ग्रोथ पैकेज"),
+                        e("p", { className: "text-sm text-slate-300" }, "• हर त्योहार व सेल ऑफर के लिए आपकी दुकान के नाम और फोटो वाला HD सोशल मीडिया पोस्टर और रील।"),
+                        e("p", { className: "text-sm text-slate-300" }, "• आपकी दुकान की अपनी वेबसाइट, सीधा UPI QR पेमेंट कलेक्शन और आधिकारिक रसीद जनरेटर।"),
+                        e("button", { onClick: () => { setForm({ ...form, service: "Digital Media & Social Branding" }); setTab("contact"); }, className: "px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm" }, "🛍️ बिज़नेस पैकेज बुक करें")
+                    )
+                )
+            ),
+
+
+
+
+
                             e("button", { onClick: downloadPromoPoster, className: "w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 font-extrabold text-white" }, "⬇️ HD पोस्टर डाउनलोड करें (PNG)")
                         ),
                         e("div", { className: "text-center" },
@@ -511,7 +571,7 @@ function App() {
                     )
                 ),
 
-                         tab === "partner" && e("div", { className: "glass rounded-3xl p-8 border border-indigo-500/30" },
+                tab === "partner" && e("div", { className: "glass rounded-3xl p-8 border border-indigo-500/30" },
              !partnerAuth ? e("div", { className: "max-w-sm mx-auto text-center space-y-4" },
                  e("div", { className: "text-4xl" }, "🤝"),
                  e("h3", { className: "text-xl font-bold text-white" }, "Co-Founder & Partner Portal (Amit)"),
@@ -595,8 +655,58 @@ function App() {
                         )))
                     )
                 )
+            ),
+        
+
+            
+            tab === "demo" && e("div", { className: "glass rounded-3xl p-8 border border-purple-500/40 space-y-6" },
+                e("div", { className: "text-center" },
+                    e("h3", { className: "text-2xl font-extrabold text-white mb-2" }, "🎯 लाइव क्लाइंट डेमो हब (Live Sales Showcase)"),
+                    e("p", { className: "text-sm text-slate-400" }, "क्लाइंट की श्रेणी चुनें और तुरंत उनके व्यापार या चुनाव का लाइव सिस्टम दिखाएं")
+                ),
+
+                e("div", { className: "flex flex-wrap justify-center gap-3" },
+                    e("button", { onClick: () => setDemoType("election"), className: "px-4 py-2 rounded-xl font-bold text-sm " + (demoType === "election" ? "bg-orange-600 text-white" : "bg-slate-800 text-slate-300") }, "🗳️ 1. नेता / चुनाव प्रत्याशी"),
+                    e("button", { onClick: () => setDemoType("hrms"), className: "px-4 py-2 rounded-xl font-bold text-sm " + (demoType === "hrms" ? "bg-blue-600 text-white" : "bg-slate-800 text-slate-300") }, "🏢 2. स्कूल / ऑफिस (HRMS)"),
+                    e("button", { onClick: () => setDemoType("clinic"), className: "px-4 py-2 rounded-xl font-bold text-sm " + (demoType === "clinic" ? "bg-emerald-600 text-slate-950" : "bg-slate-800 text-slate-300") }, "🏥 3. डॉक्टर / क्लीनिक / लैब"),
+                    e("button", { onClick: () => setDemoType("business"), className: "px-4 py-2 rounded-xl font-bold text-sm " + (demoType === "business" ? "bg-amber-500 text-slate-950" : "bg-slate-800 text-slate-300") }, "🛍️ 4. व्यापारी / शोरूम")
+                ),
+
+                e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-700" },
+                    demoType === "election" && e("div", { className: "space-y-4" },
+                        e("h4", { className: "text-xl font-bold text-orange-400" }, "🗳️ चुनावी डिजिटल वॉर-रूम डेमो (विधानसभा एवं पंचायत)"),
+                        e("p", { className: "text-sm text-slate-300" }, "• मतदाता का नाम या EPIC नंबर डालते ही १ सेकंड में बूथ नंबर, भाग संख्या और रंगीन मतदान पर्ची (WhatsApp शेयर के साथ)।"),
+                        e("p", { className: "text-sm text-slate-300" }, "• एक साथ 50,000+ मतदाताओं को प्रत्याशी की आवाज़ में Voice Call (OBD) और Official SMS डिलीवरी रिपोर्ट।"),
+                        e("div", { className: "flex flex-wrap gap-3 pt-2" },
+                            e("button", { onClick: () => { setTab("poster"); setTimeout(() => drawPromoCanvas(), 50); }, className: "px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm" }, "🎨 लाइव चुनावी पोस्टर बनाकर दिखाएं"),
+                            e("button", { onClick: () => { setForm({ ...form, service: "Bulk Voice Call, SMS & Election Tech" }); setTab("contact"); }, className: "px-5 py-2.5 rounded-xl bg-orange-600 text-white font-bold text-sm" }, "📲 इस पैकेज का कोटेशन दें")
+                        )
+                    ),
+
+                    demoType === "hrms" && e("div", { className: "space-y-4" },
+                        e("h4", { className: "text-xl font-bold text-blue-400" }, "🏢 SmartHRMS Cloud — स्कूल, कोचिंग और ऑफिस स्टाफ प्रबंधन"),
+                        e("p", { className: "text-sm text-slate-300" }, "• रजिस्टर और Excel की झंझट खत्म: हर कर्मचारी की मोबाइल/वेब से १-क्लिक Punch-In / Punch-Out हाज़िरी।"),
+                        e("p", { className: "text-sm text-slate-300" }, "• महीने के अंत में उपस्थित दिनों के आधार पर ऑटोमेटिक सैलरी कैलकुलेशन और १-क्लिक प्रिंटेबल Salary Slip (PNG/PDF)।"),
+                        e("button", { onClick: () => { setForm({ ...form, service: "React + Python Full-Stack Software" }); setTab("contact"); }, className: "px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm" }, "💼 SmartHRMS डेमो बुक करें")
+                    ),
+
+                    demoType === "clinic" && e("div", { className: "space-y-4" },
+                        e("h4", { className: "text-xl font-bold text-emerald-400" }, "🏥 क्लीनिक, हॉस्पिटल एवं पैथोलॉजी लैब मैनेजमेंट"),
+                        e("p", { className: "text-sm text-slate-300" }, "• तेज़ OPD रजिस्ट्रेशन, ऑटोमेटिक टोकन नंबर, डिजिटल दवा की पर्ची (Prescription) और लैब टेस्ट बिलिंग।"),
+                        e("p", { className: "text-sm text-slate-300" }, "• दैनिक कलेक्शन रिपोर्ट, बकाया पेमेंट ट्रैकिंग और दवा स्टॉक अलर्ट — बिना इंटरनेट के भी लोकल सर्वर पर चलने की क्षमता।"),
+                        e("button", { onClick: () => { setForm({ ...form, service: "React + Python Full-Stack Software" }); setTab("contact"); }, className: "px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm" }, "🏥 क्लीनिक सॉफ्टवेयर बुक करें")
+                    ),
+
+                    demoType === "business" && e("div", { className: "space-y-4" },
+                        e("h4", { className: "text-xl font-bold text-amber-400" }, "🛍️ व्यापारी, शोरूम एवं स्थानीय ब्रांड ग्रोथ पैकेज"),
+                        e("p", { className: "text-sm text-slate-300" }, "• हर त्योहार व सेल ऑफर के लिए आपकी दुकान के नाम और फोटो वाला HD सोशल मीडिया पोस्टर और रील।"),
+                        e("p", { className: "text-sm text-slate-300" }, "• आपकी दुकान की अपनी वेबसाइट, सीधा UPI QR पेमेंट कलेक्शन और आधिकारिक रसीद जनरेटर।"),
+                        e("button", { onClick: () => { setForm({ ...form, service: "Digital Media & Social Branding" }); setTab("contact"); }, className: "px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm" }, "🛍️ बिज़नेस पैकेज बुक करें")
+                    )
+                )
             )
-        ),
+            ),
+
 
         e("footer", { className: "text-center py-6 border-t border-slate-900 text-xs text-slate-500" }, "© 2026 SamTech Digital | React 18 & Python FastAPI | Founders: Sudhir & Amit"),
                 
