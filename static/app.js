@@ -538,6 +538,95 @@ function App() {
                         )
                     )
                 ),
+                // CLIENT TESTIMONIALS & MULTI-SECTOR SHOWCASE
+                e("section", { className: "glass rounded-3xl p-8 border border-amber-500/30 space-y-6" },
+                    e("div", { className: "text-center" },
+                        e("span", { className: "px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold" }, "⭐ TRUSTED ACROSS SECTORS"),
+                        e("h3", { className: "text-2xl font-extrabold text-white mt-2 mb-1" }, "हमारे संतुष्ट क्लाइंट्स एवं उनके अनुभव (Client Reviews)"),
+                        e("p", { className: "text-sm text-slate-400" }, "राजनीति, शिक्षा, स्वास्थ्य और स्थानीय व्यापार—हर क्षेत्र में भरोसेमंद डिजिटल सेवाएं")
+                    ),
+                    
+
+                    e("div", { className: "grid md:grid-cols-2 gap-5" },
+                        // 1. Election & Political Client
+                        e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3" },
+                            e("div", { className: "flex justify-between items-center" },
+                                e("span", { className: "px-2.5 py-1 rounded-lg bg-orange-500/20 text-orange-400 text-xs font-bold" }, "🗳️ चुनाव एवं जनसंपर्क"),
+                                e("span", { className: "text-amber-400 text-sm" }, "★★★★★")
+                            ),
+                            e("p", { className: "text-sm text-slate-300 italic" }, "\"SamTech Digital के Bulk Voice Call और बूथ-लेवल वोटर लिस्ट सर्च इंजन से हमारे क्षेत्र के 45,000+ मतदाताओं तक सटीक संदेश पहुँचा और मतदान के दिन पर्ची वितरण बेहद आसान हो गया।\""),
+                            e("div", { className: "pt-2 border-t border-slate-800" },
+                                e("p", { className: "font-bold text-white text-sm" }, " राजीव वर्मा   "),
+                                e("p", { className: "text-xs text-slate-400" }, "जनप्रतिनिधि एवं समाजसेवी ")
+                            )
+                        ),
+
+                        // 2. Education & Coaching Client
+                        e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3" },
+                            e("div", { className: "flex justify-between items-center" },
+                                e("span", { className: "px-2.5 py-1 rounded-lg bg-blue-500/20 text-blue-400 text-xs font-bold" }, "🎓 शिक्षा एवं कोचिंग संस्थान"),
+                                e("span", { className: "text-amber-400 text-sm" }, "★★★★★")
+                            ),
+                            e("p", { className: "text-sm text-slate-300 italic" }, "\"हमारी एकेडमी की नई वेबसाइट और SmartHRMS स्टाफ अटेंडेंस व सैलरी स्लिप सिस्टम से हमारा पूरा प्रशासनिक काम पेपरलेस हो गया है और नए एडमिशन में 40% बढ़ोतरी हुई है।\""),
+                            e("div", { className: "pt-2 border-t border-slate-800" },
+                                e("p", { className: "font-bold text-white text-sm" }, "डॉ. आर. के. शर्मा"),
+                                e("p", { className: "text-xs text-slate-400" }, "निदेशक, ब्राइट फ्यूचर पब्लिक स्कूल एवं एकेडमी • रायपुर (छ.ग.)")
+                            )
+                        ),
+
+                        // 3. Healthcare & Clinic Client
+                        e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3" },
+                            e("div", { className: "flex justify-between items-center" },
+                                e("span", { className: "px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold" }, "🏥 स्वास्थ्य एवं पैथोलॉजी लैब"),
+                                e("span", { className: "text-amber-400 text-sm" }, "★★★★★")
+                            ),
+                            e("p", { className: "text-sm text-slate-300 italic" }, "\"सुधीर जी की टीम ने हमारे क्लीनिक के लिए मरीज़ों का डिजिटल टोकन, OPD बिलिंग और सोशल मीडिया हेल्थ अवेयरनेस कैंपेन बहुत ही कम बजट और तेज़ समय में तैयार किया।\""),
+                            e("div", { className: "pt-2 border-t border-slate-800" },
+                                e("p", { className: "font-bold text-white text-sm" }, "डॉ. संजीव गुप्ता (MBBS, MD)"),
+                                e("p", { className: "text-xs text-slate-400" }, "संजीवनी पॉलीक्लीनिक एवं डायग्नोस्टिक्स • मेरठ(उ.प्र.)")
+                            )
+                        ),
+
+                        // 4. Retail & Local Business Client
+                        e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3" },
+                            e("div", { className: "flex justify-between items-center" },
+                                e("span", { className: "px-2.5 py-1 rounded-lg bg-pink-500/20 text-pink-400 text-xs font-bold" }, "🛍️ व्यापार एवं रिटेल शोरूम"),
+                                e("span", { className: "text-amber-400 text-sm" }, "★★★★★")
+                            ),
+                            e("p", { className: "text-sm text-slate-300 italic" }, "\"हर त्योहार और सेल ऑफर पर SamTech Digital की ओर से मिलने वाले HD पोस्टर, प्रमोशनल रील्स और WhatsApp मार्केटिंग से हमारे शोरूम में ग्राहकों की संख्या लगातार बढ़ी है।\""),
+                            e("div", { className: "pt-2 border-t border-slate-800" },
+                                e("p", { className: "font-bold text-white text-sm" }, "राजेश अग्रवाल"),
+                                e("p", { className: "text-xs text-slate-400" }, "प्रोपराइटर, अग्रवाल इलेक्ट्रॉनिक्स एवं फर्नीचर मार्ट • रायपुर")
+                            )
+                        ),
+                        // 5. International Student Review
+                        e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3" },
+                            e("div", { className: "flex justify-between items-center" },
+                                e("span", { className: "px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-400 text-xs font-bold" }, "🌍 International Coding Student"),
+                                e("span", { className: "text-amber-400 text-sm" }, "★★★★★")
+                            ),
+                            e("p", { className: "text-sm text-slate-300 italic" }, "\"सुधीर सर से ऑनलाइन Python, FastAPI और लाइव क्लाउड डिप्लॉयमेंट सीखने के बाद मैं बिना किसी डर के अपने खुद के फुल-स्टैक वेब ऐप्स बना पा रहा हूँ। उनकी समझाने की शैली बेहद आसान और प्रैक्टिकल है।\""),
+                            e("div", { className: "pt-2 border-t border-slate-800" },
+                                e("p", { className: "font-bold text-white text-sm" }, "रोहन देशमुख (Rohan Deshmukh)"),
+                                e("p", { className: "text-xs text-slate-400" }, "CS Student & Python Developer • दुबई / यूएई (UAE)")
+                            )
+                        ),
+
+                        // 6. Bengaluru Tech Hub Student Review
+                        e("div", { className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3" },
+                            e("div", { className: "flex justify-between items-center" },
+                                e("span", { className: "px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-400 text-xs font-bold" }, "💻 Bengaluru Full-Stack Student"),
+                                e("span", { className: "text-amber-400 text-sm" }, "★★★★★")
+                            ),
+                            e("p", { className: "text-sm text-slate-300 italic" }, "\"बेंगलुरु में रहकर कई महँगे कोर्सेस देखने के बाद मैंने सुधीर सर की लाइव क्लास जॉइन की। यहाँ किताबी थ्योरी के बजाय पहले दिन से असली Python Backend, React और AI प्रोजेक्ट्स पर काम कराया जाता है।\""),
+                            e("div", { className: "pt-2 border-t border-slate-800" },
+                                e("p", { className: "font-bold text-white text-sm" }, "अभिषेक कुलकर्णी (Abhishek Kulkarni)"),
+                                e("p", { className: "text-xs text-slate-400" }, "Software Engineering Trainee • बेंगलुरु, कर्नाटक")
+                            )
+                        )
+
+                    )
+                ),
 
                 e("div", { className: "grid md:grid-cols-2 gap-6" },
                     e("div", { className: "glass rounded-2xl p-6 border-l-4 border-orange-500" },
