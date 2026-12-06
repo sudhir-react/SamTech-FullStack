@@ -45,7 +45,8 @@ function App() {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "X-Auth-Token": partnerPin || token
+                "X-Auth-Token": partnerPin || token || prompt("कृपया Staff / Admin PIN दर्ज करें:") || "",
+
             },
             body: JSON.stringify(blogForm)
         });
@@ -74,7 +75,8 @@ function App() {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "X-Auth-Token": partnerPin || token
+                "X-Auth-Token": partnerPin || token || prompt("कृपया Staff / Admin PIN दर्ज करें:") || "",
+
             },
             body: JSON.stringify(podForm)
         });
