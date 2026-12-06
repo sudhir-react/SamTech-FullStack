@@ -1357,38 +1357,70 @@ function App() {
                         })
                 ),
 
-                // Self-Registration Form for Advocates / Doctors / Astrologers
+                // Self-Registration Form (Sends Request to Admin CRM + WhatsApp, OR Direct Publish with PIN)
                 e("form", {
                     onSubmit: async (ev) => {
                         ev.preventDefault();
                         const fd = new FormData(ev.target);
-                        const pin = partnerPin || token || prompt("प्रोफाइल अप्रूव करने के लिए Staff/Admin PIN दर्ज करें (या WhatsApp पर भेजें):") || "";
-                        if (!pin) return;
-                        const payload = {
-                            name: fd.get("name"),
-                            subject: cfg.tag + " " + fd.get("spec"),
-                            qualification: fd.get("qual"),
-                            fee: fd.get("fee"),
-                            live_link: "https://" + "wa.me/917619953316"
-                        };
-                        const res = await fetch("/api/teachers", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json", "X-Auth-Token": pin.trim() },
-                            body: JSON.stringify(payload)
-                        });
-                        if (res.ok) {
-                            ev.target.reset();
-                            loadTeachers();
-                            alert("✅ प्रोफाइल सफलतापूर्वक लाइव हो गई!");
-                        } else {
-                            alert("❌ गलत PIN! कृपया सही Staff/Admin PIN दर्ज करें।");
+                        const expName = fd.get("name");
+                        const expSpec = fd.get("spec");
+                        const expQual = fd.get("qual");
+                        const expFee = fd.get("fee");
+                        const expPhone = fd.get("phone") || "Not Provided";
+
+                        // If Admin/Partner is already logged in, publish directly
+                        const activePin = partnerPin || token;
+                        if (activePin) {
+                            const res = await fetch("/api/teachers", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json", "X-Auth-Token": activePin.trim() },
+                                body: JSON.stringify({
+                                    name: expName,
+                                    subject: cfg.tag + " " + expSpec,
+                                    qualification: expQual,
+                                    fee: expFee,
+                                    live_link: "https://" + "wa.me/917619953316"
+                                })
+                            });
+                            if (res.ok) {
+                                ev.target.reset();
+                                loadTeachers();
+                                alert("✅ प्रोफाइल सीधे पोर्टल पर लाइव हो गई!");
+                                return;
+                            }
                         }
+
+                        // Otherwise save request in Admin CRM Leads + Open WhatsApp to Sudhir Ji
+                        await fetch("/api/leads", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                client_name: expName + " (" + cfg.tag + ")",
+                                phone: expPhone,
+                                city: expQual,
+                                service: cfg.tag + " Onboarding: " + expSpec,
+                                budget: expFee
+                            })
+                        });
+
+                        const reqMsg = "नमस्ते सुधीर जी, मैं SamTech Digital पर " + cfg.tag + " विशेषज्ञ के रूप में जुड़ना चाहता/चाहती हूँ:\n" +
+                            "👤 नाम: " + expName + "\n" +
+                            "📌 विशेषज्ञता: " + expSpec + "\n" +
+                            "🎓 योग्यता/Reg No: " + expQual + "\n" +
+                            "💰 परामर्श शुल्क: " + expFee + "\n" +
+                            "📱 मोबाइल: " + expPhone;
+
+                        ev.target.reset();
+                        alert("✅ आपका आवेदन Admin डैशबोर्ड पर दर्ज हो गया है! सत्यापन के लिए अब WhatsApp पर भेजें।");
+                        window.open("https://" + "api." + "whatsapp.com" + "/send?phone=917619953316&text=" + encodeURIComponent(reqMsg), "_blank");
                     },
                     className: "p-6 rounded-2xl bg-slate-900/90 border border-white/10 space-y-3"
                 },
                     e("h3", { className: "text-base font-extrabold text-white" }, cfg.regTitle),
+                    e("p", { className: "text-xs text-slate-400" }, "अपना विवरण भरें—आपका आवेदन सीधे Admin के पास सत्यापन हेतु पहुँच जाएगा (Admin लॉगिन होने पर सीधे लाइव होगा)।"),
                     e("div", { className: "grid md:grid-cols-2 gap-3" },
                         e("input", { name: "name", required: true, placeholder: cfg.namePh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                        e("input", { name: "phone", required: true, placeholder: "आपका WhatsApp मोबाइल नंबर", className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
                         e("input", { name: "spec", required: true, placeholder: cfg.specPh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
                         e("input", { name: "qual", required: true, placeholder: cfg.qualPh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
                         e("input", { name: "fee", required: true, placeholder: cfg.feePh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" })
@@ -1396,8 +1428,9 @@ function App() {
                     e("button", {
                         type: "submit",
                         style: { background: cfg.accent, color: "#ffffff", padding: "10px 20px", borderRadius: "10px", fontWeight: "700", fontSize: "12px", border: "none", cursor: "pointer" }
-                    }, "➕ प्रोफाइल जोड़ें व लाइव करें")
+                    }, "📩 जुड़ने के लिए आवेदन भेजें (Submit Request)")
                 ),
+
                 // 📋 INSTANT DIGITAL PRESCRIPTION & TEST RECEIPT (ONLY FOR HEALTH TAB)
                 tab === "health" && e("form", {
                     onSubmit: (ev) => {
