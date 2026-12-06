@@ -26,6 +26,7 @@ function App() {
     });
 
     const [blogs, setBlogs] = useState([]);
+    const [openBlogId, setOpenBlogId] = useState(null);
     const [blogForm, setBlogForm] = useState({
         author: "अमित (Co-Founder)",
         title: "",
@@ -1607,24 +1608,48 @@ function App() {
                 ) : e("p", { className: "text-center text-xs text-slate-400" }, "💡 नया लेख पब्लिश करने के लिए ऊपर '🤝 Partner Hub' या '🔐 Admin' से लॉगिन करें।"),
 
                 // पब्लिश किए गए ब्लॉग पोस्ट्स की सूची
-                e("div", { className: "grid md:grid-cols-2 gap-6" },
+                e("div", { className: "space-y-3" },
                     blogs.length === 0
                         ? e("p", { className: "text-sm text-slate-400" }, "अभी पहला लेख जल्द ही पब्लिश किया जाएगा।")
-                        : blogs.map(b => e("article", { key: b.id, className: "p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3" },
-                            e("div", { className: "flex justify-between items-center text-xs" },
-                                e("span", { className: "px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-300 font-bold" }, b.category),
-                                e("span", { className: "text-slate-400" }, b.created_at)
+                        : blogs.map((b, idx) => {
+                        const isExpanded = openBlogId === (b.id || idx);
+                        return e("div", {
+                            key: b.id || idx,
+                            style: {
+                                background: "#0f172a",
+                                border: "1px solid " + (isExpanded ? "#38bdf8" : "rgba(255,255,255,0.12)"),
+                                borderRadius: "14px",
+                                padding: "14px 18px"
+                            },
+                            className: "space-y-2.5"
+                        },
+                            // Numbered Clickable Blog Title Link
+                            e("div", {
+                                onClick: () => setOpenBlogId(isExpanded ? null : (b.id || idx)),
+                                style: { display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer", gap: "10px" }
+                            },
+                                e("h3", {
+                                    style: { color: "#38bdf8", fontSize: "15px", fontWeight: "800", textDecoration: "underline", margin: 0 }
+                                }, (idx + 1) + ". " + b.title),
+                                e("span", {
+                                    style: { fontSize: "11px", color: "#94a3b8", whiteSpace: "nowrap" }
+                                }, isExpanded ? "▲ बंद करें" : "📖 पूरा पढ़ें")
                             ),
-                            e("h4", { className: "text-xl font-bold text-white" }, b.title),
-                            e("p", { className: "text-sm text-slate-300", style: { whiteSpace: "pre-line" } }, b.content),
-                            e("button", {
-                            type: "button",
-                            onClick: () => shareOnWhatsApp("📖 नया टेक ब्लॉग: " + b.title),
-                            className: "px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold mr-2"
-                            }, "📲 WhatsApp पर शेयर करें"),
+                            // Full Content opens ONLY when clicked
+                            isExpanded && e("div", { className: "space-y-3 pt-2 border-t border-white/10" },
+                                e("p", { style: { color: "#e2e8f0", fontSize: "13px", whiteSpace: "pre-line", lineHeight: "1.65" } }, b.content),
+                                e("div", { className: "flex flex-wrap items-center justify-between gap-2 pt-1" },
+                                    e("span", { className: "text-xs text-amber-300" }, "✍️ लेखक: " + (b.author || "Sudhir Kumar Mishra") + " • " + (b.created_at || "")),
+                                    e("button", {
+                                        type: "button",
+                                        onClick: () => shareOnWhatsApp("📖 " + b.title),
+                                        style: { background: "#059669", color: "#fff", padding: "6px 12px", borderRadius: "8px", fontSize: "11px", fontWeight: "700", border: "none", cursor: "pointer" }
+                                    }, "📲 WhatsApp पर शेयर करें")
+                                )
+                            )
+                        );
+                    })
 
-                            e("p", { className: "text-xs text-amber-400 font-bold pt-2 border-t border-slate-800" }, "✍️ लेखक: " + b.author)
-                        ))
                 )
             ),
 
