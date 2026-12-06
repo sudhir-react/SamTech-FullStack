@@ -101,6 +101,19 @@ def init_db():
             summary TEXT
         )
     """)
+    cur.execute("SELECT COUNT(*) FROM podcasts")
+    if cur.fetchone()[0] == 0:
+        cur.execute(
+            "INSERT INTO podcasts (created_at, title, guest_name, media_url, summary) VALUES (?, ?, ?, ?, ?)",
+            (
+                "06-12-2026",
+                "Talk Python To Me: How AI Agents & FastAPI Are Shaping Modern Python Careers",
+                "Michael Kennedy (Curated by SamTech Digital Academy)",
+                "https://talkpython.fm",
+                "आज के दौर में FastAPI, AsyncIO और AI Agents दुनिया भर की टेक कंपनियों की पहली पसंद बन चुके हैं। SamTech Digital Academy के ₹999/माह Live Practical Batch की निःशुल्क 30-मिनट Demo Class से जुड़ें: +91 7619953316"
+            ),
+        )
+
     cur.execute("""
         CREATE TABLE IF NOT EXISTS contracts (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
