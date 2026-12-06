@@ -1325,8 +1325,27 @@ function App() {
                                         fontWeight: "700",
                                         textDecoration: "none"
                                     }
-                                }, isOnline ? "⚡ अभी लाइव परामर्श लें (WhatsApp)" : "📅 अगला स्लॉट बुक करें")
+                                }, isOnline ? "⚡ अभी लाइव परामर्श लें (WhatsApp)" : "📅 अगला स्लॉट बुक करें"),
+                                tab === "health" && e("a", {
+                                    href: "https://" + "meet.jit.si/SamTechClinic-" + encodeURIComponent((ex.name || "Doctor").replace(/\s+/g, "")),
+                                    target: "_blank",
+                                    rel: "noopener noreferrer",
+                                    style: {
+                                        display: "inline-block",
+                                        marginTop: "6px",
+                                        marginLeft: "8px",
+                                        background: "#0284c7",
+                                        color: "#ffffff",
+                                        padding: "8px 14px",
+                                        borderRadius: "10px",
+                                        fontSize: "12px",
+                                        fontWeight: "700",
+                                        textDecoration: "none"
+                                    }
+                                }, "🎥 Video Clinic Room"),
+
                             );
+                            
                         })
                 ),
 
@@ -1370,7 +1389,69 @@ function App() {
                         type: "submit",
                         style: { background: cfg.accent, color: "#ffffff", padding: "10px 20px", borderRadius: "10px", fontWeight: "700", fontSize: "12px", border: "none", cursor: "pointer" }
                     }, "➕ प्रोफाइल जोड़ें व लाइव करें")
+                ),
+                                // 📋 INSTANT DIGITAL PRESCRIPTION & TEST RECEIPT (ONLY FOR HEALTH TAB)
+                tab === "health" && e("form", {
+                    onSubmit: (ev) => {
+                        ev.preventDefault();
+                        const fd = new FormData(ev.target);
+                        const drName = fd.get("drName");
+                        const drReg = fd.get("drReg");
+                        const ptName = fd.get("ptName");
+                        const ptAge = fd.get("ptAge");
+                        const tests = fd.get("tests") || "कोई विशेष जांच नहीं";
+                        const meds = fd.get("meds");
+                        const today = new Date().toLocaleDateString("en-IN");
+
+                        const receiptText =
+                            "🏥 *SAMTECH DIGITAL TELEMEDICINE — ई-परामर्श पर्ची (E-PRESCRIPTION)*\n" +
+                            "📅 दिनांक: " + today + "\n" +
+                            "👨‍⚕️ चिकित्सक: " + drName + " (Reg. No: " + drReg + ")\n" +
+                            "👤 मरीज़ का नाम: " + ptName + " (" + ptAge + ")\n" +
+                            "----------------------------------------\n" +
+                            "🧪 *सुझाई गई जांचें (Recommended Tests):*\n" + tests + "\n\n" +
+                            "💊 *परामर्श एवं दवाएं (Advice & Medicines):*\n" + meds + "\n" +
+                            "----------------------------------------\n" +
+                            "⚠️ नोट: यह परामर्श पंजीकृत चिकित्सक द्वारा ऑनलाइन दिया गया है। आपातकाल में नज़दीकी अस्पताल जाएं।\n" +
+                            "🌐 पोर्टल: https://onrender.com";
+
+                        const win = window.open("", "_blank", "width=700,height=800");
+                        if (win) {
+                            win.document.write(
+                                "<html><head><title>SamTech E-Prescription - " + ptName + "</title></head>" +
+                                "<body style='font-family:Arial,sans-serif;padding:30px;line-height:1.6;color:#111;'>" +
+                                "<h2 style='color:#065f46;border-bottom:2px solid #059669;padding-bottom:8px;'>🩺 SAMTECH DIGITAL TELEMEDICINE CLINIC</h2>" +
+                                "<p><strong>दिनांक:</strong> " + today + "</p>" +
+                                "<p><strong>चिकित्सक:</strong> " + drName + " | <strong>NMC/State Reg. No:</strong> " + drReg + "</p>" +
+                                "<p><strong>मरीज़:</strong> " + ptName + " (" + ptAge + ")</p><hr/>" +
+                                "<h4>🧪 सुझाई गई जांचें (Recommended Tests):</h4><pre style='font-family:inherit;white-space:pre-wrap;background:#f1f5f9;padding:10px;border-radius:8px;'>" + tests + "</pre>" +
+                                "<h4>💊 परामर्श एवं दवाएं (Medicines & Advice):</h4><pre style='font-family:inherit;white-space:pre-wrap;background:#ecfdf5;padding:10px;border-radius:8px;'>" + meds + "</pre>" +
+                                "<p style='font-size:12px;color:#b91c1c;margin-top:20px;'><strong>अनिवार्य सूचना:</strong> यह डिजिटल परामर्श पंजीकृत चिकित्सक द्वारा ऑनलाइन दिया गया है। किसी भी आपातकालीन स्थिति में तुरंत नज़दीकी अस्पताल संपर्क करें।</p>" +
+                                "<button onclick='window.print()' style='padding:10px 20px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;margin-right:10px;'>🖨️ Print / Save PDF</button>" +
+                                "<a href='https://" + "https://whatsapp.com" + encodeURIComponent(receiptText) + "' target='_blank' style='padding:10px 20px;background:#16a34a;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;'>📲 WhatsApp पर मरीज़ को भेजें</a>" +
+                                "</body></html>"
+                            );
+                            win.document.close();
+                        }
+                    },
+                    className: "p-6 rounded-2xl bg-slate-900/90 border border-emerald-500/30 space-y-3"
+                },
+                    e("h3", { className: "text-base font-extrabold text-emerald-300" }, "📋 डॉक्टर ई-परामर्श पर्ची (Instant Digital Prescription & Test Receipt)"),
+                    e("p", { className: "text-xs text-slate-400" }, "वीडियो परामर्श के बाद डॉक्टर यहाँ जांचें व दवाएं भरकर तुरंत PDF प्रिंट या WhatsApp रसीद मरीज़ को भेज सकते हैं।"),
+                    e("div", { className: "grid md:grid-cols-2 gap-3" },
+                        e("input", { name: "drName", required: true, placeholder: "डॉक्टर का नाम (उदा. Dr. Anjali Verma, MBBS)", className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                        e("input", { name: "drReg", required: true, placeholder: "NMC / State Reg. No. (अनिवार्य)", className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                        e("input", { name: "ptName", required: true, placeholder: "मरीज़ का पूरा नाम", className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                        e("input", { name: "ptAge", required: true, placeholder: "उम्र व लिंग (उदा. 34 वर्ष / पुरुष)", className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" })
+                    ),
+                    e("textarea", { name: "tests", rows: 2, placeholder: "सुझाई गई जांचें (उदा. CBC, Blood Sugar Fasting, X-Ray Chest...)", className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                    e("textarea", { name: "meds", required: true, rows: 3, placeholder: "सलाह व दवाएं (जैसा डॉक्टर द्वारा निर्देशित हो...)", className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                    e("button", {
+                        type: "submit",
+                        style: { background: "#059669", color: "#ffffff", padding: "10px 20px", borderRadius: "10px", fontWeight: "700", fontSize: "12px", border: "none", cursor: "pointer" }
+                    }, "📄 परामर्श पर्ची (Receipt) बनाएं व WhatsApp पर भेजें")
                 )
+
             );
         })() :
 
