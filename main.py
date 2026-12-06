@@ -81,6 +81,11 @@ def init_db():
             status TEXT DEFAULT 'Active'
         )
     """)
+    try:
+        cur.execute("ALTER TABLE teachers ADD COLUMN is_online INTEGER DEFAULT 1")
+    except Exception:
+        pass
+
     cur.execute("""
         CREATE TABLE IF NOT EXISTS blogs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -435,6 +440,22 @@ def add_teacher(t: TeacherCreate, x_auth_token: str = Header(None)):
     conn.commit()
     conn.close()
     return {"message": "शिक्षक प्रोफाइल सफलतापूर्वक जुड़ गई!"}
+
+@app.patch("/api/teachers/{teacher_id}/online")
+def toggle_teacher_online(teacher_id: int, x_auth_token: str = Header(None)):
+    verify_staff(x_auth_token)
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT is_online FROM teachers WHERE id = ?", (teacher_id,))
+    row = cur.fetchone()
+    if not row:
+        conn.close()
+        raise HTTPException(status_code=404, detail="Not found")
+    new_state = 0 if (row["is_online"] or 0) == 1 else 1
+    cur.execute("UPDATE teachers SET is_online = ? WHERE id = ?", (new_state, teacher_id))
+    conn.commit()
+    conn.close()
+    return {"is_online": new_state}
 
 
 class BlogCreate(BaseModel):

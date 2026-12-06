@@ -540,13 +540,19 @@ function App() {
                     className: "px-3 py-1.5 rounded-lg " + (tab === "academy" ? "bg-teal-600 text-white" : "text-teal-300")
                     }, "🎓 Online Academy"),
                     e("button", {
-                    onClick: () => setTab("legal"),
+                    onClick: () => { setTab("legal"); loadTeachers(); },
                     className: "px-3 py-1.5 rounded-lg " + (tab === "legal" ? "bg-indigo-600 text-white" : "text-indigo-300")
                     }, "⚖️ Legal सलाह"),
                     e("button", {
-                    onClick: () => setTab("health"),
+                    onClick: () => { setTab("health"); loadTeachers(); },
                     className: "px-3 py-1.5 rounded-lg " + (tab === "health" ? "bg-emerald-600 text-white" : "text-emerald-300")
                     }, "🩺 Online Doctor"),
+                    e("button", {
+                    onClick: () => { setTab("astro"); loadTeachers(); },
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "astro" ? "bg-amber-600 text-white" : "text-amber-300")
+                    }, "🔮 Astro & Vastu"),
+
+
 
 
                     e("button", {
@@ -1201,71 +1207,172 @@ function App() {
                 )
             ),
 
-                    // ⚖️ 1. LEGAL CONSULTATION DESK (कानूनी परामर्श)
-        tab === "legal" ? e("div", { className: "space-y-6" },
-            e("div", {
-                style: {
-                    background: "linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%)",
-                    border: "1px solid rgba(129, 140, 248, 0.4)",
-                    borderRadius: "20px",
-                    padding: "24px"
-                },
-                className: "space-y-3"
-            },
-                e("h2", { className: "text-xl font-extrabold text-white" }, "⚖️ SamTech Legal Consultation Desk — कानूनी परामर्श केंद्र"),
-                e("p", { className: "text-xs text-slate-300" },
-                    "सत्यापित Bar Council पंजीकृत अधिवक्ताओं (Advocates) से सिविल, क्रिमिनल, प्रॉपर्टी, पारिवारिक या साइबर मामलों पर ऑनलाइन परामर्श स्लॉट बुक करें।"
-                ),
-                e("div", { className: "text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3" },
-                    "📌 सूचना (Bar Council Compliance): यह पोर्टल केवल नागरिकों को पंजीकृत अधिवक्ताओं से अपॉइंटमेंट बुक कराने का माध्यम है। कानूनी सलाह केवल संबंधित अधिवक्ता द्वारा ही दी जाएगी।"
-                ),
-                e("div", { className: "flex flex-wrap gap-3 pt-2" },
-                    e("a", {
-                        href: "https://whatsapp.com" + encodeURIComponent("नमस्ते सुधीर जी, मुझे Legal Consultation (कानूनी परामर्श) के लिए अपॉइंटमेंट बुक करना है।"),
-                        target: "_blank",
-                        style: { backgroundColor: "#4f46e5", color: "#ffffff", padding: "10px 18px", borderRadius: "10px", fontWeight: "700", fontSize: "13px", textDecoration: "none" }
-                    }, "📅 कानूनी परामर्श स्लॉट बुक करें (WhatsApp)"),
-                    e("a", {
-                        href: "https://whatsapp.com" + encodeURIComponent("नमस्ते सुधीर जी, मैं एक पंजीकृत अधिवक्ता (Advocate) हूँ और SamTech Legal Desk पर अपना प्रोफाइल जोड़ना चाहता हूँ।"),
-                        target: "_blank",
-                        style: { backgroundColor: "#059669", color: "#ffffff", padding: "10px 18px", borderRadius: "10px", fontWeight: "700", fontSize: "13px", textDecoration: "none" }
-                    }, "👨‍⚖️ अधिवक्ता के रूप में जुड़ें (Register Advocate)")
-                )
-            )
-        ) :
+        // ⚖️🩺🔮 1, 2 & 3. LEGAL, ONLINE DOCTOR & ASTRO/VASTU CONSULTATION DESKS
+        (tab === "legal" || tab === "health" || tab === "astro") ? (() => {
+            const cfg = tab === "legal" ? {
+                tag: "[LEGAL]",
+                title: "⚖️ SamTech Legal Consultation Desk — कानूनी परामर्श केंद्र",
+                sub: "सत्यापित Bar Council पंजीकृत अधिवक्ताओं (Advocates) से सिविल, क्रिमिनल, प्रॉपर्टी व साइबर मामलों पर परामर्श स्लॉट बुक करें।",
+                note: "📌 सूचना: यह पोर्टल केवल नागरिकों को पंजीकृत अधिवक्ताओं से जोड़ने का माध्यम है। कानूनी सलाह केवल संबंधित अधिवक्ता द्वारा दी जाती है।",
+                regTitle: "👨‍⚖️ अधिवक्ता के रूप में जुड़ें (Register Advocate)",
+                namePh: "अधिवक्ता का पूरा नाम (उदा. Adv. Rajesh Sharma)",
+                specPh: "विशेषज्ञता (सिविल / क्रिमिनल / प्रॉपर्टी / फैमिली)",
+                qualPh: "Bar Council Reg. No. व अनुभव (उदा. BCI/1234 • 10 वर्ष)",
+                feePh: "परामर्श शुल्क (उदा. ₹499 / 20 मिनट)",
+                accent: "#6366f1"
+            } : tab === "health" ? {
+                tag: "[DOCTOR]",
+                title: "🩺 SamTech Online Doctor Desk — टेलीमेडिसिन एवं स्वास्थ्य परामर्श",
+                sub: "NMC / State Medical Council पंजीकृत डॉक्टरों से सामान्य स्वास्थ्य, बाल रोग, स्त्री रोग व विशेषज्ञ परामर्श बुक करें।",
+                note: "🚨 अनिवार्य चिकित्सा चेतावनी: आपातकालीन (Emergency) स्थिति में ऑनलाइन प्रतीक्षा न करें—तुरंत नज़दीकी अस्पताल या 108/112 पर संपर्क करें।",
+                regTitle: "👨‍⚕️ डॉक्टर के रूप में जुड़ें (Register Doctor)",
+                namePh: "डॉक्टर का नाम (उदा. Dr. Anjali Verma)",
+                specPh: "विशेषज्ञता (General Physician / Child / Gynae / Skin)",
+                qualPh: "डिग्री व NMC/SMC Reg. No. (उदा. MBBS, MD • Reg: 45890)",
+                feePh: "परामर्श शुल्क (उदा. ₹299 / परामर्श)",
+                accent: "#10b981"
+            } : {
+                tag: "[ASTRO]",
+                title: "🔮 SamTech Astro & Vastu Desk — ज्योतिष एवं वास्तु परामर्श",
+                sub: "अनुभवी ज्योतिषाचार्यों एवं वास्तु विशेषज्ञों से कुंडली विश्लेषण, विवाह मिलान, शुभ मुहूर्त और वास्तु परामर्श प्राप्त करें।",
+                note: "✨ सूचना: सभी परामर्श व्यक्तिगत आस्था एवं पारंपरिक ज्योतिषीय गणना पर आधारित हैं। अपने प्रश्न व जन्म विवरण तैयार रखें।",
+                regTitle: "🕉️ ज्योतिषाचार्य / वास्तु विशेषज्ञ जुड़ें (Register Astrologer)",
+                namePh: "आचार्य / विशेषज्ञ का नाम (उदा. Pt. Devendra Shastri)",
+                specPh: "विशेषज्ञता (कुंडली / विवाह मिलान / वास्तु / अंक ज्योतिष)",
+                qualPh: "अनुभव व संस्थान (उदा. ज्योतिष आचार्य • 15 वर्ष अनुभव)",
+                feePh: "परामर्श शुल्क (उदा. ₹351 / 20 मिनट)",
+                accent: "#f59e0b"
+            };
 
-        // 🩺 2. HEALTH CONSULTATION DESK (ऑनलाइन डॉक्टर परामर्श)
-        tab === "health" ? e("div", { className: "space-y-6" },
-            e("div", {
-                style: {
-                    background: "linear-gradient(135deg, #064e3b 0%, #0f172a 100%)",
-                    border: "1px solid rgba(52, 211, 153, 0.4)",
-                    borderRadius: "20px",
-                    padding: "24px"
+            const filteredExperts = (teachers || []).filter(t => (t.subject || "").startsWith(cfg.tag));
+                        return e("div", { className: "space-y-6" },
+                // Header Banner
+                e("div", {
+                    style: {
+                        background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+                        border: "2px solid " + cfg.accent,
+                        borderRadius: "20px",
+                        padding: "24px"
+                    },
+                    className: "space-y-3"
                 },
-                className: "space-y-3"
-            },
-                e("h2", { className: "text-xl font-extrabold text-white" }, "🩺 SamTech Online Doctor Desk — टेलीमेडिसिन एवं स्वास्थ्य परामर्श"),
-                e("p", { className: "text-xs text-slate-300" },
-                    "NMC / State Medical Council पंजीकृत डॉक्टरों से सामान्य स्वास्थ्य, बाल रोग, स्त्री रोग व विशेषज्ञ परामर्श के लिए वीडियो/फ़ोन अपॉइंटमेंट बुक करें।"
+                    e("h2", { className: "text-xl font-extrabold text-white" }, cfg.title),
+                    e("p", { className: "text-xs text-slate-300" }, cfg.sub),
+                    e("div", { className: "text-xs text-amber-200 bg-black/30 border border-white/10 rounded-xl p-3" }, cfg.note)
                 ),
-                e("div", { className: "text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3" },
-                    "🚨 अनिवार्य चिकित्सा चेतावनी: किसी भी आपातकालीन (Emergency) स्थिति में ऑनलाइन प्रतीक्षा न करें—तुरंत नज़दीकी अस्पताल या 108/112 पर संपर्क करें। चिकित्सीय सलाह केवल पंजीकृत डॉक्टर द्वारा दी जाती है।"
+
+                // Live Experts Directory with Online/Offline Badge
+                e("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "16px" } },
+                    filteredExperts.length === 0
+                        ? e("div", { className: "p-6 rounded-2xl bg-slate-900/80 border border-white/10 text-xs text-slate-400" },
+                            "अभी इस श्रेणी में पहले विशेषज्ञ की प्रोफाइल जोड़ी जा रही है। नीचे दिए फॉर्म से जुड़ें या सीधे WhatsApp पर परामर्श बुक करें।"
+                        )
+                        : filteredExperts.map(ex => {
+                            const isOnline = ex.is_online === 1 || ex.is_online === undefined;
+                            const cleanSpec = (ex.subject || "").replace(cfg.tag, "").trim();
+                            const bookMsg = "नमस्ते सुधीर जी, मुझे " + ex.name + " (" + cleanSpec + ") से परामर्श अपॉइंटमेंट बुक करना है।";
+                            return e("div", {
+                                key: ex.id,
+                                style: {
+                                    background: "#0f172a",
+                                    border: "1px solid " + (isOnline ? "#10b981" : "rgba(255,255,255,0.12)"),
+                                    borderRadius: "18px",
+                                    padding: "18px"
+                                },
+                                className: "space-y-2.5"
+                            },
+                                e("div", { className: "flex items-center justify-between" },
+                                    e("span", {
+                                        style: {
+                                            background: isOnline ? "rgba(16,185,129,0.2)" : "rgba(244,63,94,0.2)",
+                                            color: isOnline ? "#34d399" : "#fda4af",
+                                            padding: "3px 10px",
+                                            borderRadius: "999px",
+                                            fontSize: "11px",
+                                            fontWeight: "800"
+                                        }
+                                    }, isOnline ? "🟢 LIVE ONLINE NOW" : "🔴 OFFLINE (Book Slot)"),
+                                    e("button", {
+                                        type: "button",
+                                        onClick: async () => {
+                                            const pin = partnerPin || token || prompt("Status बदलने के लिए PIN दर्ज करें:") || "";
+                                            if (!pin) return;
+                                            const r = await fetch("/api/teachers/" + ex.id + "/online", {
+                                                method: "PATCH",
+                                                headers: { "X-Auth-Token": pin.trim() }
+                                            });
+                                            if (r.ok) loadTeachers();
+                                            else alert("❌ गलत PIN!");
+                                        },
+                                        style: { fontSize: "10px", padding: "3px 8px", borderRadius: "6px", background: "rgba(255,255,255,0.08)", color: "#cbd5e1", border: "none", cursor: "pointer" }
+                                    }, "🔄 Online/Offline बदलें")
+                                ),
+                                e("h3", { className: "text-base font-extrabold text-white" }, ex.name),
+                                e("p", { className: "text-xs text-cyan-300 font-semibold" }, "विशेषज्ञता: " + cleanSpec),
+                                e("p", { className: "text-xs text-slate-400" }, ex.qualification),
+                                e("p", { className: "text-xs text-amber-300 font-bold" }, "शुल्क: " + ex.fee),
+                                e("a", {
+                                    href: "https://" + "wa.me/917619953316?text=" + encodeURIComponent(bookMsg),
+                                    target: "_blank",
+                                    style: {
+                                        display: "inline-block",
+                                        marginTop: "6px",
+                                        background: isOnline ? "#059669" : "#4f46e5",
+                                        color: "#ffffff",
+                                        padding: "8px 14px",
+                                        borderRadius: "10px",
+                                        fontSize: "12px",
+                                        fontWeight: "700",
+                                        textDecoration: "none"
+                                    }
+                                }, isOnline ? "⚡ अभी लाइव परामर्श लें (WhatsApp)" : "📅 अगला स्लॉट बुक करें")
+                            );
+                        })
                 ),
-                e("div", { className: "flex flex-wrap gap-3 pt-2" },
-                    e("a", {
-                        href: "https://whatsapp.com" + encodeURIComponent("नमस्ते सुधीर जी, मुझे Online Doctor Consultation के लिए अपॉइंटमेंट बुक करना है।"),
-                        target: "_blank",
-                        style: { backgroundColor: "#059669", color: "#ffffff", padding: "10px 18px", borderRadius: "10px", fontWeight: "700", fontSize: "13px", textDecoration: "none" }
-                    }, "🩺 डॉक्टर अपॉइंटमेंट बुक करें (WhatsApp)"),
-                    e("a", {
-                        href: "https://whatsapp.com" + encodeURIComponent("नमस्ते सुधीर जी, मैं एक पंजीकृत डॉक्टर हूँ और SamTech Online Doctor Desk पर अपना प्रोफाइल जोड़ना चाहता हूँ।"),
-                        target: "_blank",
-                        style: { backgroundColor: "#0284c7", color: "#ffffff", padding: "10px 18px", borderRadius: "10px", fontWeight: "700", fontSize: "13px", textDecoration: "none" }
-                    }, "👨‍⚕️ डॉक्टर के रूप में जुड़ें (Register Doctor)")
+
+                // Self-Registration Form for Advocates / Doctors / Astrologers
+                e("form", {
+                    onSubmit: async (ev) => {
+                        ev.preventDefault();
+                        const fd = new FormData(ev.target);
+                        const pin = partnerPin || token || prompt("प्रोफाइल अप्रूव करने के लिए Staff/Admin PIN दर्ज करें (या WhatsApp पर भेजें):") || "";
+                        if (!pin) return;
+                        const payload = {
+                            name: fd.get("name"),
+                            subject: cfg.tag + " " + fd.get("spec"),
+                            qualification: fd.get("qual"),
+                            fee: fd.get("fee"),
+                            live_link: "https://" + "wa.me/917619953316"
+                        };
+                        const res = await fetch("/api/teachers", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", "X-Auth-Token": pin.trim() },
+                            body: JSON.stringify(payload)
+                        });
+                        if (res.ok) {
+                            ev.target.reset();
+                            loadTeachers();
+                            alert("✅ प्रोफाइल सफलतापूर्वक लाइव हो गई!");
+                        } else {
+                            alert("❌ गलत PIN! कृपया सही Staff/Admin PIN दर्ज करें।");
+                        }
+                    },
+                    className: "p-6 rounded-2xl bg-slate-900/90 border border-white/10 space-y-3"
+                },
+                    e("h3", { className: "text-base font-extrabold text-white" }, cfg.regTitle),
+                    e("div", { className: "grid md:grid-cols-2 gap-3" },
+                        e("input", { name: "name", required: true, placeholder: cfg.namePh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                        e("input", { name: "spec", required: true, placeholder: cfg.specPh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                        e("input", { name: "qual", required: true, placeholder: cfg.qualPh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                        e("input", { name: "fee", required: true, placeholder: cfg.feePh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" })
+                    ),
+                    e("button", {
+                        type: "submit",
+                        style: { background: cfg.accent, color: "#ffffff", padding: "10px 20px", borderRadius: "10px", fontWeight: "700", fontSize: "12px", border: "none", cursor: "pointer" }
+                    }, "➕ प्रोफाइल जोड़ें व लाइव करें")
                 )
-            )
-        ) :
+            );
+        })() :
 
 
                         
