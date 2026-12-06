@@ -175,6 +175,52 @@ def init_db():
             ),
         )
 
+        # Permanent Seed Data so Blogs & Podcasts never vanish on Render restart
+    cur.execute("SELECT COUNT(*) FROM podcasts")
+    if cur.fetchone()[0] == 0:
+        cur.executemany(
+            "INSERT INTO podcasts (created_at, title, guest_name, media_url, summary) VALUES (?, ?, ?, ?, ?)",
+            [
+                (
+                    "06-12-2026",
+                    "Talk Python To Me: How AI Agents & FastAPI Are Shaping Modern Python Careers",
+                    "Michael Kennedy (Curated by SamTech Digital Academy)",
+                    "https://talkpython.fm",
+                    "आज के दौर में FastAPI, AsyncIO और AI Agents दुनिया भर की टेक कंपनियों की पहली पसंद बन चुके हैं। SamTech Digital Academy के ₹999/माह Live Practical Batch की निःशुल्क 30-मिनट Demo Class से जुड़ें: +91 7619953316",
+                ),
+                (
+                    "06-12-2026",
+                    "Lex Fridman Podcast: The Future of AI Agents, Coding & Business Automation",
+                    "Lex Fridman (Curated by SamTech Digital)",
+                    "https://lexfridman.com",
+                    "Artificial Intelligence किस तरह सॉफ्टवेयर डेवलपमेंट और छोटे-बड़े व्यापारों की कार्यप्रणाली को पूरी तरह बदल रहा है। अपने बिज़नेस या स्कूल के लिए AI असिस्टेंट और वेबसाइट बनवाने के लिए जुड़ें: +91 7619953316",
+                ),
+            ],
+        )
+
+    cur.execute("SELECT COUNT(*) FROM blogs")
+    if cur.fetchone()[0] == 0:
+        cur.executemany(
+            "INSERT INTO blogs (created_at, author, title, category, content) VALUES (?, ?, ?, ?, ?)",
+            [
+                (
+                    "06-12-2026",
+                    "Sudhir Kumar Mishra (B.Tech • AI Architect)",
+                    "2026 में Python और AI Agents सीखना छात्रों व व्यापारियों के लिए क्यों ज़रूरी है?",
+                    "AI & Career",
+                    "आज के डिजिटल युग में केवल किताबी पढ़ाई या पारंपरिक व्यापार काफी नहीं है। Python, FastAPI और Pydantic AI Agents की मदद से छात्र घर बैठे लाइव सॉफ्टवेयर बना सकते हैं और व्यापारी अपने ग्राहकों के लिए 24x7 ऑटोमेटेड सेल्स असिस्टेंट चला सकते हैं। SamTech Digital Academy में मात्र ₹999/माह में 100% लाइव प्रैक्टिकल ट्रेनिंग के साथ आज ही जुड़ें। संपर्क: +91 7619953316",
+                ),
+                (
+                    "06-12-2026",
+                    "Sudhir Kumar Mishra (SamTech Digital)",
+                    "चुनाव प्रचार और लोकल बिज़नेस को डिजिटल बनाने के 5 अचूक तरीके",
+                    "Digital Growth",
+                    "आज हर मतदाता और ग्राहक मोबाइल पर सक्रिय है। अपनी कस्टम वेबसाइट, AI चैट असिस्टेंट, हाई-क्वालिटी प्रचार पोस्टर, और WhatsApp कैंपेन के ज़रिए आप कम खर्च में हज़ारों लोगों तक सीधा संदेश पहुँचा सकते हैं। अपने प्रोजेक्ट के लिए आज ही SamTech Digital से संपर्क करें: +91 7619953316",
+                ),
+            ],
+        )
+
+
     conn.commit()
     conn.close()
 

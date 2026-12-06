@@ -351,6 +351,7 @@ function App() {
         ctx.strokeRect(14, 540, 572, 62);
 
         ctx.fillStyle = "#ffffff";
+
         ctx.font = "bold 19px sans-serif";
         ctx.fillText(data.senderName.substring(0, 44), 300, 578);
 
@@ -359,7 +360,7 @@ function App() {
         ctx.fillRect(10, 608, 580, 32);
         ctx.fillStyle = "#facc15";
         ctx.font = "bold 13px sans-serif";
-        ctx.fillText("डिजिटल पोस्टर निर्माण: SamTech Digital | संपर्क: +91 76199533**", 300, 629);
+        ctx.fillText("डिजिटल पोस्टर निर्माण: SamTech Digital | संपर्क: +91 7619953316", 300, 629);
     }
 
     function wrapPosterLines(ctx, text, x, y, maxWidth, lineHeight) {
@@ -419,7 +420,7 @@ function App() {
         });
         if (res.ok) {
             const msg = "नमस्ते SamTech Digital,\nनाम: " + form.client_name + "\nशहर: " + form.city + "\nमोबाइल: " + form.phone + "\nसेवा: " + form.service + "\nबजट: " + form.budget;
-            const waUrl = "https://api.whatsapp." + "com/send?phone=9176199533**&text=" + encodeURIComponent(msg);
+            const waUrl = "https://api.whatsapp." + "com/send?phone=917619953316&text=" + encodeURIComponent(msg);
             window.location.href = waUrl;
 
 
@@ -466,7 +467,7 @@ function App() {
         // LIVE ANIMATED MARQUEE BANNER
         e("div", { className: "marquee-strip" },
             e("div", { className: "marquee-content" },
-                "📢 लाइव डिजिटल प्रचार अपडेट: आगामी यूपी विधानसभा एवं पंचायत चुनाव के लिए 50,000+ Bulk Voice Call (OBD), Official SMS, बूथ वोटर स्लिप व दैनिक HD पोस्टर अभियान जारी है — अभी अपना क्षेत्र सुरक्षित करें: +91 76199533** 🚀"
+                "📢 लाइव डिजिटल प्रचार अपडेट: आगामी यूपी विधानसभा एवं पंचायत चुनाव के लिए 50,000+ Bulk Voice Call (OBD), Official SMS, बूथ वोटर स्लिप व दैनिक HD पोस्टर अभियान जारी है — अभी अपना क्षेत्र सुरक्षित करें: +91 7619953316 🚀"
             )
         ),
                 // LIVE SERVICES MARQUEE TICKER
@@ -483,7 +484,7 @@ function App() {
             }
         },
             e("div", { className: "marquee-content", style: { animationDuration: "28s" } },
-                "⚡ हमारी प्रमुख सेवाएं: 🎨 दैनिक HD पोस्टर एवं रील्स एडिटिंग  •  📞 50,000+ Bulk Voice Call (OBD) व Official SMS  •  🗳️ बूथ वोटर लिस्ट सर्च व मतदान पर्ची  •  💻 स्कूल, हॉस्पिटल व बिज़नेस वेबसाइट  •  🏢 SmartHRMS (हाज़िरी व सैलरी स्लिप सॉफ्टवेयर)  •  💳 डिजिटल विज़िटिंग कार्ड व UPI रसीद पोर्टल — संपर्क: +91 76199533** ⚡"
+                "⚡ हमारी प्रमुख सेवाएं: 🎨 दैनिक HD पोस्टर एवं रील्स एडिटिंग  •  📞 50,000+ Bulk Voice Call (OBD) व Official SMS  •  🗳️ बूथ वोटर लिस्ट सर्च व मतदान पर्ची  •  💻 स्कूल, हॉस्पिटल व बिज़नेस वेबसाइट  •  🏢 SmartHRMS (हाज़िरी व सैलरी स्लिप सॉफ्टवेयर)  •  💳 डिजिटल विज़िटिंग कार्ड व UPI रसीद पोर्टल — संपर्क: +91 7619953316 ⚡"
             )
         ),
 
@@ -566,7 +567,7 @@ function App() {
                     e("p", { className: "text-slate-400 max-w-2xl mx-auto mb-8" }, "SamTech Digital (सुधीर एवं अमित) — व्यापार, स्कूल, क्लीनिक और चुनावी अभियानों के लिए हाई-स्पीड सॉफ्टवेयर, Bulk Voice/SMS और डिजिटल ब्रांडिंग समाधान।"),
                     e("div", { className: "flex flex-wrap justify-center gap-4" },
                         e("button", { onClick: () => setTab("contact"), className: "px-6 py-3 rounded-xl bg-blue-600 font-bold text-white" }, "🚀 प्रोजेक्ट / प्रचार बुक करें"),
-                        e("a", { href: "tel:+9176199533**", className: "px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold" }, "📞 +91 76199533**")
+                        e("a", { href: "tel:+917619953316", className: "px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold" }, "📞 +91 7619953316")
                     )
                 ),
 
