@@ -1130,7 +1130,7 @@ function App() {
                             e("ul", { style: { color: "#e2e8f0", fontSize: "12.5px", paddingLeft: "18px", lineHeight: "1.6" } },
                                 node.points.map((pt, i) => e("li", { key: i }, pt))
                             )
-                        ))
+                        )),
                     
 
                     // WhatsApp Share Button
@@ -1150,7 +1150,7 @@ function App() {
                                 boxShadow: "0 6px 18px rgba(16, 185, 129, 0.35)"
                             }
                         }, "📲 इस सिलेबस को WhatsApp पर शेयर करें")
-                    
+                    )
                     ),
 
                 // शिक्षक जुड़ने का फॉर्म
