@@ -539,6 +539,15 @@ function App() {
                     onClick: () => { setTab("academy"); loadTeachers(); },
                     className: "px-3 py-1.5 rounded-lg " + (tab === "academy" ? "bg-teal-600 text-white" : "text-teal-300")
                     }, "🎓 Online Academy"),
+                    e("button", {
+                    onClick: () => setTab("legal"),
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "legal" ? "bg-indigo-600 text-white" : "text-indigo-300")
+                    }, "⚖️ Legal सलाह"),
+                    e("button", {
+                    onClick: () => setTab("health"),
+                    className: "px-3 py-1.5 rounded-lg " + (tab === "health" ? "bg-emerald-600 text-white" : "text-emerald-300")
+                    }, "🩺 Online Doctor"),
+
 
                     e("button", {
                     onClick: () => { setTab("blog"); loadBlogs(); },
@@ -1191,6 +1200,73 @@ function App() {
                         ))
                 )
             ),
+
+                    // ⚖️ 1. LEGAL CONSULTATION DESK (कानूनी परामर्श)
+        tab === "legal" ? e("div", { className: "space-y-6" },
+            e("div", {
+                style: {
+                    background: "linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%)",
+                    border: "1px solid rgba(129, 140, 248, 0.4)",
+                    borderRadius: "20px",
+                    padding: "24px"
+                },
+                className: "space-y-3"
+            },
+                e("h2", { className: "text-xl font-extrabold text-white" }, "⚖️ SamTech Legal Consultation Desk — कानूनी परामर्श केंद्र"),
+                e("p", { className: "text-xs text-slate-300" },
+                    "सत्यापित Bar Council पंजीकृत अधिवक्ताओं (Advocates) से सिविल, क्रिमिनल, प्रॉपर्टी, पारिवारिक या साइबर मामलों पर ऑनलाइन परामर्श स्लॉट बुक करें।"
+                ),
+                e("div", { className: "text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3" },
+                    "📌 सूचना (Bar Council Compliance): यह पोर्टल केवल नागरिकों को पंजीकृत अधिवक्ताओं से अपॉइंटमेंट बुक कराने का माध्यम है। कानूनी सलाह केवल संबंधित अधिवक्ता द्वारा ही दी जाएगी।"
+                ),
+                e("div", { className: "flex flex-wrap gap-3 pt-2" },
+                    e("a", {
+                        href: "https://whatsapp.com" + encodeURIComponent("नमस्ते सुधीर जी, मुझे Legal Consultation (कानूनी परामर्श) के लिए अपॉइंटमेंट बुक करना है।"),
+                        target: "_blank",
+                        style: { backgroundColor: "#4f46e5", color: "#ffffff", padding: "10px 18px", borderRadius: "10px", fontWeight: "700", fontSize: "13px", textDecoration: "none" }
+                    }, "📅 कानूनी परामर्श स्लॉट बुक करें (WhatsApp)"),
+                    e("a", {
+                        href: "https://whatsapp.com" + encodeURIComponent("नमस्ते सुधीर जी, मैं एक पंजीकृत अधिवक्ता (Advocate) हूँ और SamTech Legal Desk पर अपना प्रोफाइल जोड़ना चाहता हूँ।"),
+                        target: "_blank",
+                        style: { backgroundColor: "#059669", color: "#ffffff", padding: "10px 18px", borderRadius: "10px", fontWeight: "700", fontSize: "13px", textDecoration: "none" }
+                    }, "👨‍⚖️ अधिवक्ता के रूप में जुड़ें (Register Advocate)")
+                )
+            )
+        ) :
+
+        // 🩺 2. HEALTH CONSULTATION DESK (ऑनलाइन डॉक्टर परामर्श)
+        tab === "health" ? e("div", { className: "space-y-6" },
+            e("div", {
+                style: {
+                    background: "linear-gradient(135deg, #064e3b 0%, #0f172a 100%)",
+                    border: "1px solid rgba(52, 211, 153, 0.4)",
+                    borderRadius: "20px",
+                    padding: "24px"
+                },
+                className: "space-y-3"
+            },
+                e("h2", { className: "text-xl font-extrabold text-white" }, "🩺 SamTech Online Doctor Desk — टेलीमेडिसिन एवं स्वास्थ्य परामर्श"),
+                e("p", { className: "text-xs text-slate-300" },
+                    "NMC / State Medical Council पंजीकृत डॉक्टरों से सामान्य स्वास्थ्य, बाल रोग, स्त्री रोग व विशेषज्ञ परामर्श के लिए वीडियो/फ़ोन अपॉइंटमेंट बुक करें।"
+                ),
+                e("div", { className: "text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl p-3" },
+                    "🚨 अनिवार्य चिकित्सा चेतावनी: किसी भी आपातकालीन (Emergency) स्थिति में ऑनलाइन प्रतीक्षा न करें—तुरंत नज़दीकी अस्पताल या 108/112 पर संपर्क करें। चिकित्सीय सलाह केवल पंजीकृत डॉक्टर द्वारा दी जाती है।"
+                ),
+                e("div", { className: "flex flex-wrap gap-3 pt-2" },
+                    e("a", {
+                        href: "https://whatsapp.com" + encodeURIComponent("नमस्ते सुधीर जी, मुझे Online Doctor Consultation के लिए अपॉइंटमेंट बुक करना है।"),
+                        target: "_blank",
+                        style: { backgroundColor: "#059669", color: "#ffffff", padding: "10px 18px", borderRadius: "10px", fontWeight: "700", fontSize: "13px", textDecoration: "none" }
+                    }, "🩺 डॉक्टर अपॉइंटमेंट बुक करें (WhatsApp)"),
+                    e("a", {
+                        href: "https://whatsapp.com" + encodeURIComponent("नमस्ते सुधीर जी, मैं एक पंजीकृत डॉक्टर हूँ और SamTech Online Doctor Desk पर अपना प्रोफाइल जोड़ना चाहता हूँ।"),
+                        target: "_blank",
+                        style: { backgroundColor: "#0284c7", color: "#ffffff", padding: "10px 18px", borderRadius: "10px", fontWeight: "700", fontSize: "13px", textDecoration: "none" }
+                    }, "👨‍⚕️ डॉक्टर के रूप में जुड़ें (Register Doctor)")
+                )
+            )
+        ) :
+
 
                         
             tab === "blog" && e("div", { className: "glass rounded-3xl p-8 border border-pink-500/30 space-y-8" },
