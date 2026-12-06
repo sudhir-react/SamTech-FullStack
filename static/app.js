@@ -1027,66 +1027,132 @@ function App() {
                     e("h3", { className: "text-2xl font-extrabold text-white mb-2" }, "🎓 SamTech Digital Academy — ऑनलाइन शिक्षक एवं लाइव क्लास"),
                     e("p", { className: "text-sm text-slate-400" }, "अनुभवी शिक्षकों से लाइव ऑनलाइन पढ़ें या शिक्षक के रूप में अपना प्रोफाइल जोड़ें")
                 ),
-                                // 🎨 COLORFUL VISUAL MIND-MAP SYLLABUS
-                e("div", { className: "p-6 rounded-3xl bg-slate-950 border border-cyan-500/30 space-y-6" },
-                    // Center Root Node
+                
+                                // 🎨 VIBRANT INLINE-STYLED VISUAL MIND-MAP SYLLABUS
+                e("div", {
+                    style: {
+                        background: "linear-gradient(145deg, #0b132b 0%, #1c2541 100%)",
+                        border: "1px solid rgba(56, 189, 248, 0.35)",
+                        borderRadius: "24px",
+                        padding: "28px 20px",
+                        boxShadow: "0 15px 35px rgba(0, 0, 0, 0.45)"
+                    },
+                    className: "space-y-6"
+                },
+                    // Center Glowing Hub Node
                     e("div", { className: "text-center" },
-                        e("div", { className: "inline-block px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 text-slate-950 font-extrabold text-sm shadow-lg" },
-                            "🧠 SAMTECH DIGITAL ACADEMY — 4-WEEK VISUAL MIND-MAP (₹999/माह)"
-                        ),
-                        e("p", { className: "text-xs text-slate-400 mt-2" }, "शून्य से लाइव AI वेब ऐप बनाने तक का स्टेप-बाय-स्टेप प्रैक्टिकल रोडमैप")
+                        e("div", {
+                            style: {
+                                display: "inline-block",
+                                background: "linear-gradient(90deg, #06b6d4 0%, #6366f1 50%, #10b981 100%)",
+                                color: "#ffffff",
+                                padding: "12px 26px",
+                                borderRadius: "999px",
+                                fontWeight: "800",
+                                fontSize: "14px",
+                                letterSpacing: "0.5px",
+                                boxShadow: "0 0 25px rgba(99, 102, 241, 0.5)"
+                            }
+                        }, "🧠 SAMTECH DIGITAL ACADEMY — 4-WEEK VISUAL MIND-MAP (₹999/माह)"),
+                        e("div", {
+                            style: {
+                                width: "2px",
+                                height: "22px",
+                                background: "linear-gradient(to bottom, #6366f1, #38bdf8)",
+                                margin: "0 auto"
+                            }
+                        }),
+                        e("p", { style: { color: "#cbd5e1", fontSize: "13px", marginTop: "4px" } },
+                            "शून्य से लाइव AI वेब ऐप बनाने तक का स्टेप-बाय-स्टेप प्रैक्टिकल रोडमैप"
+                        )
                     ),
 
-                    // 4 Colorful Mind-Map Branches
-                    e("div", { className: "grid md:grid-cols-2 gap-4" },
+                    // 4 Colorful Branch Cards
+                    e("div", {
+                        style: {
+                            display: "grid",
+                            gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+                            gap: "16px"
+                        }
+                    },
                         [
                             {
                                 week: "WEEK 1 • PYTHON CORE",
-                                title: "🐍 Python Logic & Data Structures",
-                                border: "border-emerald-500/50",
-                                badge: "bg-emerald-500/20 text-emerald-300",
-                                points: ["Variables, Loops & Functions", "Lists, Dictionaries & File Handling", "🛠️ Mini Project: CLI Expense Tracker"]
+                                title: "🐍 Python Logic & Data",
+                                accent: "#10b981",
+                                bg: "rgba(16, 185, 129, 0.12)",
+                                points: ["Variables, Loops & Functions", "Lists, Dicts & File Handling", "🛠️ Project: CLI Expense Tracker"]
                             },
                             {
                                 week: "WEEK 2 • BACKEND & DB",
-                                title: "⚡ FastAPI & Database Systems",
-                                border: "border-cyan-500/50",
-                                badge: "bg-cyan-500/20 text-cyan-300",
-                                points: ["REST APIs (GET / POST) & Pydantic", "AsyncIO & SQLite / PostgreSQL", "🛠️ Mini Project: Student CRM API"]
+                                title: "⚡ FastAPI & Databases",
+                                accent: "#06b6d4",
+                                bg: "rgba(6, 182, 212, 0.12)",
+                                points: ["REST APIs & Pydantic Models", "AsyncIO & SQLite / PostgreSQL", "🛠️ Project: Student CRM API"]
                             },
                             {
                                 week: "WEEK 3 • MODERN AI AGENTS",
-                                title: "🤖 Pydantic AI & MCP Architecture",
-                                border: "border-purple-500/50",
-                                badge: "bg-purple-500/20 text-purple-300",
-                                points: ["Structured JSON AI Responses", "Custom Agent Tools & Automation", "🛠️ Mini Project: AI WhatsApp Bot"]
+                                title: "🤖 Pydantic AI & MCP",
+                                accent: "#a855f7",
+                                bg: "rgba(168, 85, 247, 0.12)",
+                                points: ["Structured JSON AI Agents", "Custom Tools & Automation", "🛠️ Project: AI WhatsApp Bot"]
                             },
                             {
-                                week: "WEEK 4 • FULL-STACK & CLOUD",
-                                title: "🚀 React UI & Live Deployment",
-                                border: "border-amber-500/50",
-                                badge: "bg-amber-500/20 text-amber-300",
-                                points: ["React Frontend + API Integration", "Rate Limiting & Security Basics", "🎓 Capstone: Live Cloud Web App!"]
+                                week: "WEEK 4 • FULL-STACK CLOUD",
+                                title: "🚀 React & Live Hosting",
+                                accent: "#f59e0b",
+                                bg: "rgba(245, 158, 11, 0.12)",
+                                points: ["React UI + API Integration", "Rate Limiting & Auth Security", "🎓 Capstone: Live Cloud App!"]
                             }
-                        ].map((node, idx) => e("div", { key: idx, className: "p-5 rounded-2xl bg-slate-900/90 border-2 " + node.border + " space-y-2.5" },
-                            e("span", { className: "inline-block px-3 py-1 rounded-full text-xs font-extrabold " + node.badge }, node.week),
-                            e("h4", { className: "text-base font-extrabold text-white" }, node.title),
-                            e("ul", { className: "text-xs text-slate-300 space-y-1 pl-4 list-disc" },
+                        ].map((node, idx) => e("div", {
+                            key: idx,
+                            style: {
+                                background: node.bg,
+                                border: "2px solid " + node.accent,
+                                borderRadius: "18px",
+                                padding: "18px",
+                                boxShadow: "0 8px 20px rgba(0,0,0,0.25)"
+                            },
+                            className: "space-y-2.5"
+                        },
+                            e("span", {
+                                style: {
+                                    display: "inline-block",
+                                    background: node.accent,
+                                    color: "#030712",
+                                    padding: "4px 10px",
+                                    borderRadius: "999px",
+                                    fontSize: "11px",
+                                    fontWeight: "800"
+                                }
+                            }, node.week),
+                            e("h4", { style: { color: "#ffffff", fontSize: "16px", fontWeight: "800", margin: "6px 0" } }, node.title),
+                            e("ul", { style: { color: "#e2e8f0", fontSize: "12.5px", paddingLeft: "18px", lineHeight: "1.6" } },
                                 node.points.map((pt, i) => e("li", { key: i }, pt))
                             )
                         ))
                     ),
-                        e("div", { className: "text-center pt-2" },
+
+                    // WhatsApp Share Button
+                    e("div", { className: "text-center pt-2" },
                         e("button", {
-                        type: "button",
-                        onClick: () => shareOnWhatsApp("SamTech Digital Academy — 4-Week Python & AI Mind-Map Syllabus (₹999/माह)"),
-                        style: { backgroundColor: "#059669", color: "#ffffff" },
-                        className: "px-5 py-2.5 rounded-xl font-bold text-xs shadow-md cursor-pointer"
-                    }, "📲 इस सिलेबस को WhatsApp पर शेयर करें")
-                )
-
-
+                            type: "button",
+                            onClick: () => shareOnWhatsApp("SamTech Digital Academy — 4-Week Python & AI Mind-Map Syllabus (₹999/माह)"),
+                            style: {
+                                background: "linear-gradient(90deg, #059669 0%, #10b981 100%)",
+                                color: "#ffffff",
+                                padding: "10px 22px",
+                                borderRadius: "12px",
+                                fontWeight: "800",
+                                fontSize: "13px",
+                                border: "none",
+                                cursor: "pointer",
+                                boxShadow: "0 6px 18px rgba(16, 185, 129, 0.35)"
+                            }
+                        }, "📲 इस सिलेबस को WhatsApp पर शेयर करें")
+                    )
                 ),
+
 
 
                 // शिक्षक जुड़ने का फॉर्म
