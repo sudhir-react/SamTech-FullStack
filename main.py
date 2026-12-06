@@ -37,17 +37,59 @@ def verify_staff(token: str):
             status_code=401, detail="अनधिकृत पहुँच (Invalid Security Token)"
         )
 
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+class PgCursorWrapper:
+    def __init__(self, cur):
+        self._cur = cur
+
+    def execute(self, sql, params=None):
+        q = sql.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "SERIAL PRIMARY KEY").replace("?", "%s")
+        if params is not None:
+            self._cur.execute(q, params)
+        else:
+            self._cur.execute(q)
+        return self
+
+    def fetchone(self):
+        return self._cur.fetchone()
+
+    def fetchall(self):
+        return self._cur.fetchall()
+
+    @property
+    def lastrowid(self):
+        return 0
+
+class PgConnWrapper:
+    def __init__(self, conn):
+        self._conn = conn
+
+    def cursor(self):
+        import psycopg2.extras
+        return PgCursorWrapper(self._conn.cursor(cursor_factory=psycopg2.extras.DictCursor))
+
+    def commit(self):
+        self._conn.commit()
+
+    def close(self):
+        self._conn.close()
 
 def get_db():
+    if DATABASE_URL:
+        import psycopg2
+        conn = psycopg2.connect(DATABASE_URL)
+        return PgConnWrapper(conn)
     conn = sqlite3.connect(DB_FILE)
     conn.row_factory = sqlite3.Row
     return conn
 
-
 def init_db():
     conn = get_db()
     cur = conn.cursor()
-    cur.execute("PRAGMA journal_mode=WAL;")
+    if not DATABASE_URL:
+        cur.execute("PRAGMA journal_mode=WAL;")
+
     cur.execute("""
         CREATE TABLE IF NOT EXISTS leads (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
