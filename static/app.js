@@ -1006,6 +1006,57 @@ function App() {
                     e("h3", { className: "text-2xl font-extrabold text-white mb-2" }, "🎓 SamTech Digital Academy — ऑनलाइन शिक्षक एवं लाइव क्लास"),
                     e("p", { className: "text-sm text-slate-400" }, "अनुभवी शिक्षकों से लाइव ऑनलाइन पढ़ें या शिक्षक के रूप में अपना प्रोफाइल जोड़ें")
                 ),
+                                // 🎨 COLORFUL VISUAL MIND-MAP SYLLABUS
+                e("div", { className: "p-6 rounded-3xl bg-slate-950 border border-cyan-500/30 space-y-6" },
+                    // Center Root Node
+                    e("div", { className: "text-center" },
+                        e("div", { className: "inline-block px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 text-slate-950 font-extrabold text-sm shadow-lg" },
+                            "🧠 SAMTECH DIGITAL ACADEMY — 4-WEEK VISUAL MIND-MAP (₹999/माह)"
+                        ),
+                        e("p", { className: "text-xs text-slate-400 mt-2" }, "शून्य से लाइव AI वेब ऐप बनाने तक का स्टेप-बाय-स्टेप प्रैक्टिकल रोडमैप")
+                    ),
+
+                    // 4 Colorful Mind-Map Branches
+                    e("div", { className: "grid md:grid-cols-2 gap-4" },
+                        [
+                            {
+                                week: "WEEK 1 • PYTHON CORE",
+                                title: "🐍 Python Logic & Data Structures",
+                                border: "border-emerald-500/50",
+                                badge: "bg-emerald-500/20 text-emerald-300",
+                                points: ["Variables, Loops & Functions", "Lists, Dictionaries & File Handling", "🛠️ Mini Project: CLI Expense Tracker"]
+                            },
+                            {
+                                week: "WEEK 2 • BACKEND & DB",
+                                title: "⚡ FastAPI & Database Systems",
+                                border: "border-cyan-500/50",
+                                badge: "bg-cyan-500/20 text-cyan-300",
+                                points: ["REST APIs (GET / POST) & Pydantic", "AsyncIO & SQLite / PostgreSQL", "🛠️ Mini Project: Student CRM API"]
+                            },
+                            {
+                                week: "WEEK 3 • MODERN AI AGENTS",
+                                title: "🤖 Pydantic AI & MCP Architecture",
+                                border: "border-purple-500/50",
+                                badge: "bg-purple-500/20 text-purple-300",
+                                points: ["Structured JSON AI Responses", "Custom Agent Tools & Automation", "🛠️ Mini Project: AI WhatsApp Bot"]
+                            },
+                            {
+                                week: "WEEK 4 • FULL-STACK & CLOUD",
+                                title: "🚀 React UI & Live Deployment",
+                                border: "border-amber-500/50",
+                                badge: "bg-amber-500/20 text-amber-300",
+                                points: ["React Frontend + API Integration", "Rate Limiting & Security Basics", "🎓 Capstone: Live Cloud Web App!"]
+                            }
+                        ].map((node, idx) => e("div", { key: idx, className: "p-5 rounded-2xl bg-slate-900/90 border-2 " + node.border + " space-y-2.5" },
+                            e("span", { className: "inline-block px-3 py-1 rounded-full text-xs font-extrabold " + node.badge }, node.week),
+                            e("h4", { className: "text-base font-extrabold text-white" }, node.title),
+                            e("ul", { className: "text-xs text-slate-300 space-y-1 pl-4 list-disc" },
+                                node.points.map((pt, i) => e("li", { key: i }, pt))
+                            )
+                        ))
+                    )
+                ),
+
 
                 // शिक्षक जुड़ने का फॉर्म
                 e("form", { onSubmit: registerTeacher, className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-700 grid md:grid-cols-3 gap-3" },
