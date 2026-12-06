@@ -420,20 +420,21 @@ function App() {
         }
     }
 
-    async function loginAdmin() {
-        const res = await fetch("/api/leads", { headers: { "X-Admin-Token": token } });
+        async function loginAdmin() {
+        const res = await fetch("/api/leads", { headers: { "X-Auth-Token": token } });
         if (res.ok) {
             setLeads(await res.json());
             setIsAdmin(true);
         } else {
-            alert("❌ गलत पासकोड! (Default: Admin@123)");
+            alert("❌ गलत पासकोड! कृपया सही Admin PIN दर्ज करें।");
         }
     }
 
     async function toggleLead(id) {
-        await fetch("/api/leads/" + id + "/status", { method: "PATCH", headers: { "X-Admin-Token": token } });
+        await fetch("/api/leads/" + id + "/status", { method: "PATCH", headers: { "X-Auth-Token": token } });
         loginAdmin();
     }
+
 
     return e("div", { className: "min-h-screen flex flex-col" },
         // NAVBAR
