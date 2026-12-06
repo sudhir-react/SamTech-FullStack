@@ -1151,10 +1151,10 @@ function App() {
                             }
                         }, "📲 इस सिलेबस को WhatsApp पर शेयर करें")
                     
-
+                    ),
 
                 // शिक्षक जुड़ने का फॉर्म
-                e("form", { onSubmit: registerTeacher, className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-700 grid md:grid-cols-3 gap-3" },
+                    e("form", { onSubmit: registerTeacher, className: "p-6 rounded-2xl bg-slate-900/90 border border-slate-700 grid md:grid-cols-3 gap-3" },
                     e("input", { type: "text", required: true, placeholder: "शिक्षक का नाम (जैसे: सुधीर सर)", value: teacherForm.name, onChange: ev => setTeacherForm({ ...teacherForm, name: ev.target.value }) }),
                     e("input", { type: "text", required: true, placeholder: "विषय (जैसे: Python / Maths / Physics)", value: teacherForm.subject, onChange: ev => setTeacherForm({ ...teacherForm, subject: ev.target.value }) }),
                     e("input", { type: "text", placeholder: "योग्यता (जैसे: B.Tech / M.Sc)", value: teacherForm.qualification, onChange: ev => setTeacherForm({ ...teacherForm, qualification: ev.target.value }) }),
