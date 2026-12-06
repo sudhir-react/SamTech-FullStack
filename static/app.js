@@ -1315,6 +1315,27 @@ function App() {
                                         style: { fontSize: "10px", padding: "3px 8px", borderRadius: "6px", background: "rgba(255,255,255,0.08)", color: "#cbd5e1", border: "none", cursor: "pointer" }
                                     }, "🔄 Online/Offline बदलें")
                                 ),
+                                                                e("div", { style: { display: "flex", alignItems: "center", gap: "12px", marginTop: "6px" } },
+                                    e("img", {
+                                        src: (ex.live_link && ex.live_link.startsWith("http") && !ex.live_link.includes("wa.me"))
+                                            ? ex.live_link
+                                            : ("https://ui-avatars.com" + encodeURIComponent(ex.name || "Expert")),
+                                        alt: ex.name,
+                                        style: {
+                                            width: "56px",
+                                            height: "56px",
+                                            borderRadius: "999px",
+                                            objectFit: "cover",
+                                            border: "2px solid " + cfg.accent,
+                                            flexShrink: 0
+                                        }
+                                    }),
+                                    e("div", null,
+                                        e("h3", { className: "text-base font-extrabold text-white" }, ex.name),
+                                        e("p", { className: "text-xs text-cyan-300 font-semibold" }, "विशेषज्ञता: " + cleanSpec)
+                                    )
+                                ),
+
                                 e("h3", { className: "text-base font-extrabold text-white" }, ex.name),
                                 e("p", { className: "text-xs text-cyan-300 font-semibold" }, "विशेषज्ञता: " + cleanSpec),
                                 e("p", { className: "text-xs text-slate-400" }, ex.qualification),
@@ -1379,7 +1400,7 @@ function App() {
                                     subject: cfg.tag + " " + expSpec,
                                     qualification: expQual,
                                     fee: expFee,
-                                    live_link: "https://" + "wa.me/917619953316"
+                                    live_link: (fd.get("photo") || "").trim() || ("https://" + "wa.me/917619953316")
                                 })
                             });
                             if (res.ok) {
@@ -1423,6 +1444,7 @@ function App() {
                         e("input", { name: "phone", required: true, placeholder: "आपका WhatsApp मोबाइल नंबर", className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
                         e("input", { name: "spec", required: true, placeholder: cfg.specPh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
                         e("input", { name: "qual", required: true, placeholder: cfg.qualPh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
+                        e("input", { name: "photo", placeholder: "प्रोफाइल फ़ोटो लिंक (Photo URL - वैकल्पिक)", className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" }),
                         e("input", { name: "fee", required: true, placeholder: cfg.feePh, className: "w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-xs text-white" })
                     ),
                     e("button", {
