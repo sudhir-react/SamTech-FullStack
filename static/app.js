@@ -68,15 +68,19 @@ function App() {
         const res = await fetch("/api/podcasts");
         if (res.ok) setPodcasts(await res.json());
     }
-    async function publishPodcast(ev) {
+        async function publishPodcast(ev) {
         ev.preventDefault();
-        if (!podForm.title || !podForm.guest_name || !podForm.media_url) return;
+        if (!podForm.title.trim() || !podForm.guest_name.trim() || !podForm.media_url.trim()) {
+            alert("⚠️ कृपया एपिसोड शीर्षक, होस्ट का नाम और ऑडियो/पेज लिंक तीनों भरें!");
+            return;
+        }
+        const pin = partnerPin || token || prompt("कृपया Staff / Admin PIN दर्ज करें:") || "";
+        if (!pin) return;
         const res = await fetch("/api/podcasts", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "X-Auth-Token": partnerPin || token || prompt("कृपया Staff / Admin PIN दर्ज करें:") || "",
-
+                "X-Auth-Token": pin.trim()
             },
             body: JSON.stringify(podForm)
         });
@@ -84,8 +88,12 @@ function App() {
             setPodForm({ title: "", guest_name: "", media_url: "", summary: "" });
             loadPodcasts();
             alert("🎙️ नया पॉडकास्ट एपिसोड लाइव हो गया है!");
+        } else {
+            const err = await res.json().catch(() => ({}));
+            alert("❌ पब्लिश नहीं हुआ: " + (err.detail || "PIN या लिंक जाँचें"));
         }
     }
+
 
     async function removePodcast(id) {
         if (!confirm("क्या आप वाकई इस पॉडकास्ट को हटाना चाहते हैं?")) return;
