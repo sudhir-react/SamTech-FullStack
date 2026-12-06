@@ -1134,14 +1134,14 @@ function App() {
                     ),
 
                     // WhatsApp Share Button
-                    e("div", { className: "text-center pt-2" },
+                    e("div", { style: { textAlign: "center", marginTop: "24px", clear: "both" } },
                         e("button", {
                             type: "button",
                             onClick: () => shareOnWhatsApp("SamTech Digital Academy — 4-Week Python & AI Mind-Map Syllabus (₹999/माह)"),
                             style: {
                                 background: "linear-gradient(90deg, #059669 0%, #10b981 100%)",
                                 color: "#ffffff",
-                                padding: "10px 22px",
+                                padding: "12px 24px",
                                 borderRadius: "12px",
                                 fontWeight: "800",
                                 fontSize: "13px",
@@ -1150,9 +1150,7 @@ function App() {
                                 boxShadow: "0 6px 18px rgba(16, 185, 129, 0.35)"
                             }
                         }, "📲 इस सिलेबस को WhatsApp पर शेयर करें")
-                    )
-                ),
-
+                    
 
 
                 // शिक्षक जुड़ने का फॉर्म
