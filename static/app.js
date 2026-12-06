@@ -154,6 +154,11 @@ function App() {
         }
         setAiLoading(false);
     }
+    function shareOnWhatsApp(titleText) {
+        const portalUrl = "https://samtech-fullstack-1.onrender.com/";
+        const msg = "🚀 *" + titleText + "*\n\nदेखें SamTech Digital (Live Python & AI Classes ₹999/माह, AI Agents & Digital Solutions):\n👉 " + portalUrl + "\n📲 संपर्क: +91 7619953316";
+        window.open("https://whatsapp.com" + encodeURIComponent(msg), "_blank");
+    }
 
 
     async function loadTeachers() {
@@ -1066,7 +1071,15 @@ function App() {
                                 node.points.map((pt, i) => e("li", { key: i }, pt))
                             )
                         ))
+                    ),
+                        e("div", { className: "text-center pt-2" },
+                        e("button", {
+                            type: "button",
+                            onClick: () => shareOnWhatsApp("SamTech Digital Academy — 4-Week Python & AI Mind-Map Syllabus (₹999/माह)"),
+                            className: "px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md"
+                        }, "📲 इस सिलेबस को WhatsApp पर शेयर करें")
                     )
+
                 ),
 
 
@@ -1149,6 +1162,12 @@ function App() {
                             ),
                             e("h4", { className: "text-xl font-bold text-white" }, b.title),
                             e("p", { className: "text-sm text-slate-300", style: { whiteSpace: "pre-line" } }, b.content),
+                            e("button", {
+                            type: "button",
+                            onClick: () => shareOnWhatsApp("📖 नया टेक ब्लॉग: " + b.title),
+                            className: "px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold mr-2"
+                            }, "📲 WhatsApp पर शेयर करें"),
+
                             e("p", { className: "text-xs text-amber-400 font-bold pt-2 border-t border-slate-800" }, "✍️ लेखक: " + b.author)
                         ))
                 )
@@ -1214,6 +1233,12 @@ function App() {
                                 }, "🎧 पूरा एपिसोड सुनें (Listen Episode) ↗"),
 
                                 p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary),
+                                e("button", {
+                                type: "button",
+                                onClick: () => shareOnWhatsApp("🎙️ टेक पॉडकास्ट: " + p.title),
+                                className: "px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold mr-2"
+                                }, "📲 WhatsApp पर शेयर करें"),
+
                                 (partnerAuth || isAdmin) && e("button", {
                                     onClick: () => removePodcast(p.id),
                                     className: "px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold"
