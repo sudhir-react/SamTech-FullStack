@@ -13,8 +13,8 @@ from collections import defaultdict
 from fastapi import Request
 
 # 1. गुप्त पासकोड (Render Environment Variable से आएगा, कोड में नहीं दिखेगा)
-ADMIN_SECRET = os.getenv("ADMIN_SECRET", "SamTechAdmin#9988")
-PARTNER_SECRET = os.getenv("PARTNER_SECRET", "SamTechAmit#7766")
+ADMIN_SECRET = os.getenv("ADMIN_SECRET", "SamTech#9988")
+PARTNER_SECRET = os.getenv("PARTNER_SECRET", "SamTech#7766")
 
 # 2. Rate Limiter (प्रति IP प्रति मिनट अधिकतम 10 POST रिक्वेस्ट — HTTP 429 सुरक्षा)
 request_log = defaultdict(list)
@@ -264,8 +264,8 @@ def create_lead(lead: LeadCreate, request: Request):
 
 
 @app.get("/api/leads")
-def list_leads(x_admin_token: str = Header(None)):
-    if x_admin_token != ADMIN_SECRET:
+def list_leads(x_auth_token: str = Header(None)):
+    if x_auth_token != ADMIN_SECRET:
         raise HTTPException(
             status_code=401, detail="अनधिकृत पहुँच (Invalid Admin Passcode)"
         )
@@ -276,10 +276,9 @@ def list_leads(x_admin_token: str = Header(None)):
     conn.close()
     return rows
 
-
 @app.patch("/api/leads/{lead_id}/status")
-def toggle_lead_status(lead_id: int, x_admin_token: str = Header(None)):
-    if x_admin_token != ADMIN_SECRET:
+def toggle_lead_status(lead_id: int, x_auth_token: str = Header(None)):
+    if x_auth_token != ADMIN_SECRET:
         raise HTTPException(status_code=401, detail="अनधिकृत पहुँच")
     conn = get_db()
     cur = conn.cursor()
