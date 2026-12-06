@@ -1203,8 +1203,15 @@ function App() {
                                     style: { width: "100%", height: "215px", borderRadius: "12px", border: "1px solid #334155" },
                                     allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
                                     allowFullScreen: true
-                                }) : e("audio", { controls: true, src: p.media_url, style: { width: "100%" } }),
-                                p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary),
+                                }) : (p.media_url && p.media_url.toLowerCase().endsWith(".mp3"))
+                                ? e("audio", { controls: true, src: p.media_url, style: { width: "100%" } })
+                                    : e("a", {
+                                    href: p.media_url,
+                                    target: "_blank",
+                                    rel: "noopener noreferrer",
+                                    className: "inline-block px-4 py-2 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-bold"
+                                }, "🎧 पूरा एपिसोड सुनें (Listen Episode) ↗"),
+
                                 p.summary && e("p", { className: "text-sm text-slate-300" }, p.summary),
                                 (partnerAuth || isAdmin) && e("button", {
                                     onClick: () => removePodcast(p.id),
