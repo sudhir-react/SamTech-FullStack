@@ -1130,8 +1130,8 @@ function App() {
                             e("ul", { style: { color: "#e2e8f0", fontSize: "12.5px", paddingLeft: "18px", lineHeight: "1.6" } },
                                 node.points.map((pt, i) => e("li", { key: i }, pt))
                             )
-                        ))
-                    ),
+                        )),
+                    
 
                     // WhatsApp Share Button
                     e("div", { style: { textAlign: "center", marginTop: "24px", clear: "both" } },
