@@ -126,6 +126,24 @@ function App() {
             window.location.href = waUrl;
         }
     }
+    const [aiQuery, setAiQuery] = useState("");
+    const [aiResult, setAiResult] = useState(null);
+    const [aiLoading, setAiLoading] = useState(false);
+
+    async function askAiAssistant(ev) {
+        ev.preventDefault();
+        if (!aiQuery.trim()) return;
+        setAiLoading(true);
+        const res = await fetch("/api/ai-assistant", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: aiQuery })
+        });
+        if (res.ok) {
+            setAiResult(await res.json());
+        }
+        setAiLoading(false);
+    }
 
 
     async function loadTeachers() {
@@ -540,6 +558,35 @@ function App() {
                         e("a", { href: "tel:+9176199533**", className: "px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold" }, "📞 +91 76199533**")
                     )
                 ),
+
+                // LIVE PYDANTIC AI ASSISTANT DEMO
+                e("section", { className: "glass rounded-3xl p-8 border border-indigo-500/40 space-y-4" },
+                    e("div", { className: "text-center" },
+                        e("span", { className: "px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold" }, "🤖 LIVE PYDANTIC AI AGENT"),
+                        e("h3", { className: "text-2xl font-extrabold text-white mt-2" }, "SamTech AI Sales & Course Assistant"),
+                        e("p", { className: "text-xs text-slate-400" }, "अपनी जरूरत लिखें (जैसे: 'Mujhe Python class join karni hai' या 'Chunav poster chahiye')—हमारा AI Agent तुरंत श्रेणी और जवाब तैयार करेगा")
+                    ),
+                    e("form", { onSubmit: askAiAssistant, className: "flex gap-3" },
+                        e("input", {
+                            type: "text",
+                            required: true,
+                            placeholder: "यहाँ अपना सवाल या जरूरत लिखें...",
+                            value: aiQuery,
+                            onChange: ev => setAiQuery(ev.target.value),
+                            className: "flex-1"
+                        }),
+                        e("button", { type: "submit", className: "px-6 py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm" }, aiLoading ? "जाँच रहा है..." : "✨ AI से पूछें")
+                    ),
+                    aiResult && e("div", { className: "p-4 rounded-2xl bg-slate-900 border border-indigo-500/30 space-y-2 text-sm" },
+                        e("div", { className: "flex justify-between text-xs font-bold text-indigo-300" },
+                            e("span", null, "📌 श्रेणी: " + aiResult.category),
+                            e("span", null, "⚡ प्राथमिकता स्कोर: " + aiResult.urgency_score + "/10")
+                        ),
+                        e("p", { className: "text-slate-200" }, aiResult.whatsapp_reply)
+                    )
+                ),
+
+
                 e("div", { className: "grid md:grid-cols-3 gap-6" },
                     services.map((s, idx) => e("div", { key: idx, className: "glass rounded-2xl p-6 flex flex-col justify-between" },
                         e("div", null,
