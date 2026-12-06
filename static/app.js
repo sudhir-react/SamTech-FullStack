@@ -1818,7 +1818,132 @@ function App() {
         ) : e("button", {
             onClick: () => setShowVideo(true),
             style: { position: "fixed", bottom: "20px", right: "20px", background: "#ea580c", color: "#fff", padding: "0.75rem 1.2rem", borderRadius: "999px", fontWeight: "bold", boxShadow: "0 8px 20px rgba(0,0,0,0.5)", zIndex: 9999 }
-        }, "▶️ Live प्रचार वीडियो देखें")
+        }, "▶️ Live प्रचार वीडियो देखें"),
+         // 💬 24x7 FLOATING AI ENQUIRY CHAT WIDGET (BOTTOM-LEFT)
+        (() => {
+            const [chatOpen, setChatOpen] = React.useState(false);
+            const [chatInput, setChatInput] = React.useState("");
+            const [chatLogs, setChatLogs] = React.useState([
+                { from: "bot", text: "🙏 हर हर महादेव! मैं SamTech Digital सहायक हूँ। आप किस बारे में जानकारी चाहते हैं?\n• 🎓 Python & AI Class (₹999)\n• 🩺 Online Doctor & Video Clinic\n• ⚖️ Legal सलाह\n• 🔮 Astro & Vastu (आचार्य सुमीत मिश्रा जी)\n• 💻 Website / AI बनवाना" }
+            ]);
+
+            function getInstantReply(q) {
+                const s = q.toLowerCase();
+                if (s.includes("python") || s.includes("class") || s.includes("course") || s.includes("999") || s.includes("academy") || s.includes("कोर्स") || s.includes("क्लास")) {
+                    return "🎓 *SamTech Digital Academy:*\n• फीस: मात्र ₹999/माह (100% Live Practical Class)\n• सिलेबस: Python, FastAPI, AI Agents व Live Cloud App\n• मुफ़्त 30-मिनट Demo Class के लिए 'Online Academy' टैब खोलें या WhatsApp करें: +91 7619953316";
+                }
+                if (s.includes("doctor") || s.includes("health") || s.includes("dr") || s.includes("dava") || s.includes("डॉक्टर") || s.includes("दवा") || s.includes("इलाज")) {
+                    return "🩺 *SamTech Online Doctor & Video Clinic:*\n• पंजीकृत डॉक्टरों से Live Video Consultation उपलब्ध है।\n• परामर्श के बाद तुरंत Digital Prescription व जांच की PDF/WhatsApp रसीद मिलती है।\n• ऊपर 'Online Doctor' टैब पर क्लिक करें या WhatsApp करें: +91 7619953316";
+                }
+                if (s.includes("legal") || s.includes("vakil") || s.includes("advocate") || s.includes("kanun") || s.includes("वकील") || s.includes("कानून")) {
+                    return "⚖️ *SamTech Legal Consultation Desk:*\n• सिविल, क्रिमिनल, प्रॉपर्टी व पारिवारिक मामलों के लिए Bar Council पंजीकृत अधिवक्ताओं से स्लॉट बुक करें।\n• ऊपर 'Legal सलाह' टैब खोलें या WhatsApp करें: +91 7619953316";
+                }
+                if (s.includes("astro") || s.includes("vastu") || s.includes("kundli") || s.includes("jyotish") || s.includes("sumeet") || s.includes("ज्योतिष") || s.includes("वास्तु") || s.includes("कुंडली")) {
+                    return "🔮 *SamTech Astro & Vastu Desk:*\n• आचार्य पंडित सुमीत मिश्रा जी से कुंडली विश्लेषण, विवाह मिलान, शुभ मुहूर्त व वास्तु परामर्श उपलब्ध है (₹351)।\n• ऊपर 'Astro & Vastu' टैब पर क्लिक करें या WhatsApp करें: +91 7619953316";
+                }
+                if (s.includes("pay") || s.includes("upi") || s.includes("qr") || s.includes("fee") || s.includes("fees") || s.includes("पेमेंट") || s.includes("फीस")) {
+                    return "💳 *Instant Payment (0% Extra Charge):*\n• आप हमारी UPI ID: sudhir.91@superyes या पोर्टल पर दिए QR कोड से सीधे भुगतान कर सकते हैं।\n• भुगतान के बाद UTR नंबर WhatsApp (+91 7619953316) पर भेजें।";
+                }
+                if (s.includes("website") || s.includes("software") || s.includes("ai") || s.includes("app") || s.includes("वेबसाइट") || s.includes("सॉफ्टवेयर")) {
+                    return "💻 *Custom Website, AI Agent & Digital Branding:*\n• हम व्यापारियों, स्कूलों, डॉक्टरों व जनप्रतिनिधियों के लिए 48 घंटे में लाइव वेबसाइट और 24x7 AI सेल्स असिस्टेंट बनाते हैं।\n• सीधे सुधीर कुमार मिश्रा जी (B.Tech) से बात करें: +91 7619953316";
+                }
+                return "🙏 धन्यवाद! आपके प्रश्न के लिए हमारे संस्थापक सुधीर कुमार मिश्रा जी (+91 7619953316) सीधे आपकी सहायता करेंगे। नीचे 'WhatsApp पर बात करें' बटन दबाएं या ऊपर दिए टैब्स (Academy, Doctor, Legal, Astro) देखें।";
+            }
+
+            function handleSend(ev) {
+                ev.preventDefault();
+                if (!chatInput.trim()) return;
+                const userText = chatInput.trim();
+                const reply = getInstantReply(userText);
+                setChatLogs(prev => [...prev, { from: "user", text: userText }, { from: "bot", text: reply }]);
+                setChatInput("");
+            }
+
+            return e("div", { style: { position: "fixed", bottom: "20px", left: "20px", zIndex: 9999 } },
+                chatOpen && e("div", {
+                    style: {
+                        width: "320px",
+                        maxWidth: "88vw",
+                        background: "#0f172a",
+                        border: "2px solid #06b6d4",
+                        borderRadius: "20px",
+                        boxShadow: "0 15px 40px rgba(0,0,0,0.65)",
+                        overflow: "hidden",
+                        marginBottom: "12px"
+                    }
+                },
+                    e("div", {
+                        style: {
+                            background: "linear-gradient(90deg, #0284c7, #4f46e5)",
+                            color: "#ffffff",
+                            padding: "12px 16px",
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            fontWeight: "800",
+                            fontSize: "13px"
+                        }
+                    },
+                        e("span", null, "🤖 SamTech 24x7 Enquiry Desk"),
+                        e("button", {
+                            type: "button",
+                            onClick: () => setChatOpen(false),
+                            style: { background: "transparent", border: "none", color: "#fff", fontSize: "16px", cursor: "pointer" }
+                        }, "✖")
+                    ),
+                    e("div", { style: { height: "230px", overflowY: "auto", padding: "12px", display: "flex", flexDirection: "column", gap: "8px" } },
+                        chatLogs.map((m, i) => e("div", {
+                            key: i,
+                            style: {
+                                alignSelf: m.from === "user" ? "flex-end" : "flex-start",
+                                background: m.from === "user" ? "#2563eb" : "#1e293b",
+                                color: "#f8fafc",
+                                padding: "8px 12px",
+                                borderRadius: "12px",
+                                fontSize: "12px",
+                                whiteSpace: "pre-line",
+                                maxWidth: "88%",
+                                lineHeight: "1.45"
+                            }
+                        }, m.text))
+                    ),
+                    e("div", { style: { padding: "6px 12px", background: "#020617", borderTop: "1px solid rgba(255,255,255,0.08)", textAlign: "center" } },
+                        e("a", {
+                            href: "https://" + "api." + "whatsapp.com" + "/send?phone=917619953316&text=" + encodeURIComponent("नमस्ते सुधीर जी, मुझे SamTech Digital के बारे में जानकारी चाहिए।"),
+                            target: "_blank",
+                            style: { color: "#34d399", fontSize: "11px", fontWeight: "700", textDecoration: "none" }
+                        }, "📲 सीधे सुधीर जी से WhatsApp पर बात करें (+91 7619953316)")
+                    ),
+                    e("form", { onSubmit: handleSend, style: { display: "flex", padding: "8px", gap: "6px", background: "#0f172a", borderTop: "1px solid rgba(255,255,255,0.1)" } },
+                        e("input", {
+                            value: chatInput,
+                            onChange: ev => setChatInput(ev.target.value),
+                            placeholder: "अपना प्रश्न लिखें...",
+                            style: { flex: 1, padding: "8px 10px", borderRadius: "10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", fontSize: "12px" }
+                        }),
+                        e("button", {
+                            type: "submit",
+                            style: { background: "#06b6d4", color: "#030712", padding: "8px 12px", borderRadius: "10px", fontWeight: "800", fontSize: "12px", border: "none", cursor: "pointer" }
+                        }, "भेजें")
+                    )
+                ),
+                e("button", {
+                    type: "button",
+                    onClick: () => setChatOpen(!chatOpen),
+                    style: {
+                        background: "linear-gradient(90deg, #06b6d4, #4f46e5)",
+                        color: "#ffffff",
+                        padding: "12px 18px",
+                        borderRadius: "999px",
+                        fontWeight: "800",
+                        fontSize: "13px",
+                        border: "2px solid rgba(255,255,255,0.25)",
+                        boxShadow: "0 10px 25px rgba(6, 182, 212, 0.45)",
+                        cursor: "pointer"
+                    }
+                }, chatOpen ? "✖ बंद करें" : "💬 Enquiry / Help Desk")
+            );
+        })()
 
     );
 }
