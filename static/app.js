@@ -157,8 +157,12 @@ function App() {
     function shareOnWhatsApp(titleText) {
         const portalUrl = "https://samtech-fullstack-1.onrender.com/";
         const msg = "🚀 *" + titleText + "*\n\nदेखें SamTech Digital (Live Python & AI Classes ₹999/माह, AI Agents & Digital Solutions):\n👉 " + portalUrl + "\n📲 संपर्क: +91 7619953316";
-        window.open("https://whatsapp.com" + encodeURIComponent(msg), "_blank");
+        const waLink = "https://" + "api." + "whatsapp.com" + "/send?text=" + encodeURIComponent(msg);
+
+
+        window.open(waLink, "_blank") || (window.location.href = waLink);
     }
+
 
 
     async function loadTeachers() {
@@ -1074,11 +1078,13 @@ function App() {
                     ),
                         e("div", { className: "text-center pt-2" },
                         e("button", {
-                            type: "button",
-                            onClick: () => shareOnWhatsApp("SamTech Digital Academy — 4-Week Python & AI Mind-Map Syllabus (₹999/माह)"),
-                            className: "px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md"
-                        }, "📲 इस सिलेबस को WhatsApp पर शेयर करें")
-                    )
+                        type: "button",
+                        onClick: () => shareOnWhatsApp("SamTech Digital Academy — 4-Week Python & AI Mind-Map Syllabus (₹999/माह)"),
+                        style: { backgroundColor: "#059669", color: "#ffffff" },
+                        className: "px-5 py-2.5 rounded-xl font-bold text-xs shadow-md cursor-pointer"
+                    }, "📲 इस सिलेबस को WhatsApp पर शेयर करें")
+                )
+
 
                 ),
 
