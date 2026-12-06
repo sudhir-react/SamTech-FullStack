@@ -87,12 +87,11 @@ def init_db():
         pass
 
         cur.execute("SELECT COUNT(*) FROM teachers")
-    row_t = cur.fetchone()
+        row_t = cur.fetchone()
     if not row_t or row_t[0] == 0:
         cur.execute(
-            "INSERT INTO teachers (created_at, name, subject, qualification, fee, live_link, is_online) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO teachers (name, subject, qualification, fee, live_link, is_online) VALUES (?, ?, ?, ?, ?, ?)",
             (
-                "06-12-2026",
                 "Acharya Pandit Sumeet Mishra",
                 "[ASTRO] कुंडली विश्लेषण, वास्तु शास्त्र, कर्मकांड एवं शुभ मुहूर्त",
                 "ज्योतिष, वास्तु एवं कर्मकांड विशेषज्ञ",
@@ -101,6 +100,7 @@ def init_db():
                 1,
             ),
         )
+
 
 
     cur.execute("""
