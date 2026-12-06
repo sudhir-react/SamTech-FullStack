@@ -158,9 +158,17 @@ function App() {
         const portalUrl = "https://samtech-fullstack-1.onrender.com/";
         const msg = "🚀 *" + titleText + "*\n\nदेखें SamTech Digital (Live Python & AI Classes ₹999/माह, AI Agents & Digital Solutions):\n👉 " + portalUrl + "\n📲 संपर्क: +91 7619953316";
         const waLink = "https://" + "api." + "whatsapp.com" + "/send?text=" + encodeURIComponent(msg);
-
-
         window.open(waLink, "_blank") || (window.location.href = waLink);
+    }
+
+        function openUpiPayment(serviceName, feeText) {
+        const upiId = "sudhir.91@superyes";
+        const numericAmt = String(feeText || "").replace(/[^0-9]/g, "") || "0";
+        const upiUrl = "upi://pay?pa=" + encodeURIComponent(upiId) +
+            "&pn=" + encodeURIComponent("SamTech Digital") +
+            (numericAmt !== "0" ? "&am=" + numericAmt : "") +
+            "&cu=INR&tn=" + encodeURIComponent(serviceName);
+        window.location.href = upiUrl;
     }
 
 
@@ -1390,7 +1398,7 @@ function App() {
                         style: { background: cfg.accent, color: "#ffffff", padding: "10px 20px", borderRadius: "10px", fontWeight: "700", fontSize: "12px", border: "none", cursor: "pointer" }
                     }, "➕ प्रोफाइल जोड़ें व लाइव करें")
                 ),
-                                // 📋 INSTANT DIGITAL PRESCRIPTION & TEST RECEIPT (ONLY FOR HEALTH TAB)
+                // 📋 INSTANT DIGITAL PRESCRIPTION & TEST RECEIPT (ONLY FOR HEALTH TAB)
                 tab === "health" && e("form", {
                     onSubmit: (ev) => {
                         ev.preventDefault();
@@ -1413,7 +1421,7 @@ function App() {
                             "💊 *परामर्श एवं दवाएं (Advice & Medicines):*\n" + meds + "\n" +
                             "----------------------------------------\n" +
                             "⚠️ नोट: यह परामर्श पंजीकृत चिकित्सक द्वारा ऑनलाइन दिया गया है। आपातकाल में नज़दीकी अस्पताल जाएं।\n" +
-                            "🌐 पोर्टल: https://onrender.com";
+                            "🌐 पोर्टल: https://samtech-fullstack-1.onrender.com/";
 
                         const win = window.open("", "_blank", "width=700,height=800");
                         if (win) {
@@ -1428,7 +1436,7 @@ function App() {
                                 "<h4>💊 परामर्श एवं दवाएं (Medicines & Advice):</h4><pre style='font-family:inherit;white-space:pre-wrap;background:#ecfdf5;padding:10px;border-radius:8px;'>" + meds + "</pre>" +
                                 "<p style='font-size:12px;color:#b91c1c;margin-top:20px;'><strong>अनिवार्य सूचना:</strong> यह डिजिटल परामर्श पंजीकृत चिकित्सक द्वारा ऑनलाइन दिया गया है। किसी भी आपातकालीन स्थिति में तुरंत नज़दीकी अस्पताल संपर्क करें।</p>" +
                                 "<button onclick='window.print()' style='padding:10px 20px;background:#059669;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;margin-right:10px;'>🖨️ Print / Save PDF</button>" +
-                                "<a href='https://" + "https://whatsapp.com" + encodeURIComponent(receiptText) + "' target='_blank' style='padding:10px 20px;background:#16a34a;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;'>📲 WhatsApp पर मरीज़ को भेजें</a>" +
+                                "<a href='https://" + "api." + "whatsapp.com" + "/send?text=" + encodeURIComponent(receiptText) + "' target='_blank' style='padding:10px 20px;background:#16a34a;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold;'>📲 WhatsApp पर मरीज़ को भेजें</a>" +
                                 "</body></html>"
                             );
                             win.document.close();
@@ -1450,6 +1458,63 @@ function App() {
                         type: "submit",
                         style: { background: "#059669", color: "#ffffff", padding: "10px 20px", borderRadius: "10px", fontWeight: "700", fontSize: "12px", border: "none", cursor: "pointer" }
                     }, "📄 परामर्श पर्ची (Receipt) बनाएं व WhatsApp पर भेजें")
+                ),
+                // 💳 INSTANT UPI & QR CODE PAYMENT DESK (0% COMMISSION)
+                e("div", {
+                    style: {
+                        background: "linear-gradient(135deg, #064e3b 0%, #0f172a 100%)",
+                        border: "2px solid #10b981",
+                        borderRadius: "20px",
+                        padding: "22px"
+                    },
+                    className: "space-y-4 text-center"
+                },
+                    e("h3", { className: "text-lg font-extrabold text-white" }, "💳 Instant Online Payment (UPI / PhonePe / GPay / QR)"),
+                    e("p", { className: "text-xs text-slate-300" },
+                        "अपनी बुकिंग या कक्षा की फीस का भुगतान नीचे दिए QR कोड को स्कैन करके या सीधे UPI बटन दबाकर करें (0% अतिरिक्त शुल्क)।"
+                    ),
+                    e("div", { style: { display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "24px" } },
+                        e("img", {
+                            src: "/static/upi_qr.jpeg",
+                            alt: "SamTech Digital UPI QR Code",
+                            style: { width: "170px", height: "170px", borderRadius: "14px", border: "3px solid #10b981", background: "#ffffff", padding: "6px" }
+                        }),
+                        e("div", { className: "space-y-2.5 text-left" },
+                            e("p", { className: "text-xs text-emerald-300 font-bold" }, "UPI ID: sudhir.91@superyes"),
+                            e("div", { className: "flex flex-wrap gap-2" },
+                                e("button", {
+                                    type: "button",
+                                    onClick: () => openUpiPayment("SamTech Consultation / Class", 299),
+                                    style: { background: "#059669", color: "#fff", padding: "8px 14px", borderRadius: "10px", fontSize: "12px", fontWeight: "700", border: "none", cursor: "pointer" }
+                                }, "⚡ Pay ₹299 (Doctor)"),
+                                e("button", {
+                                    type: "button",
+                                    onClick: () => openUpiPayment("SamTech Astro / Legal", 499),
+                                    style: { background: "#4f46e5", color: "#fff", padding: "8px 14px", borderRadius: "10px", fontSize: "12px", fontWeight: "700", border: "none", cursor: "pointer" }
+                                }, "⚡ Pay ₹499 (Legal/Astro)"),
+                                e("button", {
+                                    type: "button",
+                                    onClick: () => openUpiPayment("SamTech Python AI Class", 999),
+                                    style: { background: "#d97706", color: "#fff", padding: "8px 14px", borderRadius: "10px", fontSize: "12px", fontWeight: "700", border: "none", cursor: "pointer" }
+                                }, "🎓 Pay ₹999 (Academy)")
+                            ),
+                            e("a", {
+                                href: "https://" + "api." + "whatsapp.com" + "/send?text=" + encodeURIComponent("नमस्ते सुधीर जी, मैंने SamTech Digital पर पेमेंट कर दिया है। मेरा नाम: ___ | सेवा/क्लास: ___ | UTR/Ref No.: ___"),
+                                target: "_blank",
+                                style: {
+                                    display: "inline-block",
+                                    marginTop: "6px",
+                                    background: "#16a34a",
+                                    color: "#ffffff",
+                                    padding: "9px 16px",
+                                    borderRadius: "10px",
+                                    fontSize: "12px",
+                                    fontWeight: "700",
+                                    textDecoration: "none"
+                                }
+                            }, "✅ पेमेंट के बाद UTR रसीद WhatsApp पर भेजें")
+                        )
+                    )
                 )
 
             );
